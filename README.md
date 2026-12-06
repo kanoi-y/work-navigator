@@ -1,4 +1,4 @@
-# Work Navigator v0.2
+# Work Navigator
 
 Claude Code用の統合Skill。GitHub Issuesを正本として、NOW（次の行動）・WHERE（現在地）・NEXT（暫定候補）を提示します。Anthropic APIキーの追加契約は不要です。Claude Codeの既存認証・利用枠を使い、GitHubは既存のghまたはMCP認証を使います。
 
@@ -28,6 +28,8 @@ gh skill install kanoi-y/work-navigator work-navigator --agent claude-code --sco
 2. 完了報告に合わせて利用を促したい場合は、[CLAUDE.addendum.md](skills/work-navigator/CLAUDE.addendum.md) から必要な項目を対象リポジトリの `CLAUDE.md` に追記します。
 
 `gh skill install` で入れた Skill は `gh skill update work-navigator` で更新できます。ZIP やクローンから導入した旧版がある場合は、既存の Skill ディレクトリを `.claude/skills/` の外にバックアップしてからインストールしてください。既存の運用設定やキャッシュは元の保存先に残してください。
+
+公開バージョンと変更履歴は [GitHub Releases](https://github.com/kanoi-y/work-navigator/releases) で確認できます。
 
 ## 複数プロジェクトの初期設定
 
