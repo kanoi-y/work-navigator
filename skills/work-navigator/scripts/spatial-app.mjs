@@ -597,12 +597,18 @@ export function spatialApp(data, geometry, createMapView, artifactDocument) {
     event.preventDefault();
   });
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') back();
-    else if (animation || transitionTimer) cancelMotion();
+    if (event.key === 'Escape') {
+      if (settings.open) {
+        settings.open = false;
+        byId('settings-toggle').focus({ preventScroll: true });
+      } else if (!closeDirectory(true)) back();
+    } else if (animation || transitionTimer) cancelMotion();
   });
   document.addEventListener('pointerdown', event => {
     returnFocusId = null;
     if (!map.contains(event.target)) cancelMotion();
+    if (!settings.contains(event.target)) settings.open = false;
+    if (!directory.contains(event.target) && !directoryToggle.contains(event.target)) closeDirectory();
   });
   mini.addEventListener('click', event => {
     const transform = mini.getScreenCTM();
@@ -648,25 +654,48 @@ export function spatialApp(data, geometry, createMapView, artifactDocument) {
     persist();
   });
 
-  const directory = byId('directory-body');
+  const settings = byId('display-settings');
+  const directory = byId('directory');
+  const directoryToggle = byId('directory-toggle');
+  settings.addEventListener('toggle', () => {
+    if (settings.open) closeDirectory();
+  });
+
+  function closeDirectory(restoreFocus = false) {
+    if (directory.hidden) return false;
+    directory.hidden = true;
+    directoryToggle.setAttribute('aria-expanded', 'false');
+    if (restoreFocus) directoryToggle.focus({ preventScroll: true });
+    return true;
+  }
+
   let directoryBuilt = false;
-  byId('directory').addEventListener('toggle', event => {
-    if (!event.currentTarget.open || directoryBuilt) return;
-    directoryBuilt = true;
-    function branch(item) {
-      const li = element('li');
-      li.append(itemButton(item));
-      const descendants = (children.get(item.id) ?? []).filter(child => !child.hidden);
-      if (descendants.length) {
-        const ul = element('ul');
-        ul.append(...descendants.map(branch));
-        li.append(ul);
+  directoryToggle.addEventListener('click', () => {
+    if (closeDirectory()) return;
+    settings.open = false;
+    if (!directoryBuilt) {
+      directoryBuilt = true;
+      function branch(item) {
+        const li = element('li');
+        li.append(button(item.title, () => {
+          closeDirectory();
+          show(item.id, { zoom: true, origin: directoryToggle });
+        }));
+        const descendants = (children.get(item.id) ?? []).filter(child => !child.hidden);
+        if (descendants.length) {
+          const ul = element('ul');
+          ul.append(...descendants.map(branch));
+          li.append(ul);
+        }
+        return li;
       }
-      return li;
+      const ul = element('ul');
+      ul.append(...[...nodes.values()].filter(node => node.kind === 'project').map(branch));
+      byId('directory-body').replaceChildren(ul);
     }
-    const ul = element('ul');
-    ul.append(...[...nodes.values()].filter(node => node.kind === 'project').map(branch));
-    directory.replaceChildren(ul);
+    directory.hidden = false;
+    directoryToggle.setAttribute('aria-expanded', 'true');
+    directory.querySelector('button')?.focus({ preventScroll: true });
   });
 
   function initialize() {

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ja"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-o0oTCdcLRQpTuonCleJ5KlKNspUl0Ky692Y+hQLsK2s='; style-src 'unsafe-inline'; frame-src about:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VVSQwoqtlHDfG3ghbFzi+tHckEJ10F26f3BRxqU3Byg='; style-src 'unsafe-inline'; frame-src about:; base-uri 'none'; form-action 'none'">
 <title>開発ワークスペース（サンプル） · Work Navigator</title><style>:root {
   color-scheme: light;
   --bg: #f6f7f4;
@@ -34,16 +34,30 @@ summary { cursor: pointer; }
 [hidden] { display: none !important; }
 .header {
   background: var(--paper); border-bottom: 1px solid var(--line); padding: 13px 24px;
-  display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 70px;
+  position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 70px;
 }
 .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
 .brand-mark { flex: none; width: 34px; height: 34px; border: 1px solid #abc6bd; border-radius: 50%; position: relative; background: var(--mint); }
 .brand-mark::after { content: ""; position: absolute; inset: 7px 11px; background: var(--teal); transform: rotate(34deg); clip-path: polygon(50% 0, 100% 100%, 50% 75%, 0 100%); }
 .brand p { color: var(--muted); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.header-actions { display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
 .status { color: var(--muted); font-size: 12px; text-align: right; }
 .status strong { color: var(--ink); font-weight: 660; }
 .status .warning { color: var(--warn); }
-.shell { display: grid; grid-template-columns: minmax(295px, 350px) minmax(0, 1fr); min-height: calc(100dvh - 70px); }
+.settings { position: relative; flex: none; }
+.settings summary {
+  display: grid; place-items: center; width: 38px; height: 38px; list-style: none;
+  border: 1px solid var(--line); border-radius: 7px; font-size: 22px; line-height: 1;
+}
+.settings summary::-webkit-details-marker { display: none; }
+.settings summary:hover, .settings[open] summary { background: var(--mint); }
+.settings-panel {
+  position: absolute; top: calc(100% + 7px); right: 0; width: min(320px, calc(100vw - 24px));
+  max-height: calc(100dvh - 82px); overflow-y: auto; box-shadow: 0 6px 24px #18322f1c;
+}
+.settings-panel h2 { font-size: 15px; }
+.settings-panel label { display: block; }
+.shell { display: grid; grid-template-columns: minmax(295px, 350px) minmax(0, 1fr); min-height: 0; }
 .work { padding: 22px; min-width: 0; background: var(--bg); border-right: 1px solid var(--line); }
 .stack { display: grid; align-content: start; gap: 13px; }
 .stack > * { min-width: 0; }
@@ -60,13 +74,13 @@ summary { cursor: pointer; }
 .row { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
 .list { display: grid; gap: 6px; margin-top: 8px; }
 .list button { text-align: left; }
-.workspace { min-width: 0; display: flex; flex-direction: column; }
+.workspace { min-width: 0; min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); }
 .bar { padding: 11px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px 14px; flex-wrap: wrap; border-bottom: 1px solid var(--line); background: var(--paper); }
 .controls, .crumbs { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
 .crumbs { color: var(--muted); font-size: 12px; }
 .crumbs button { color: var(--teal); border-color: transparent; background: transparent; padding: 4px; max-width: 17em; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .crumbs button:hover { background: var(--mint); }
-.map-frame { position: relative; flex: 1; height: calc(100dvh - 126px); min-height: 525px; }
+.map-frame { position: relative; min-height: 0; }
 #map { display: block; width: 100%; height: 100%; touch-action: none; user-select: none; cursor: grab; background-color: var(--map); background-image: radial-gradient(#a7bcb3 1px, transparent 1px); background-size: 22px 22px; }
 #map.dragging { cursor: grabbing; }
 #map.editing .node.project { cursor: move; }
@@ -102,11 +116,25 @@ summary { cursor: pointer; }
 .inspector h2 { font-size: 19px; }
 .inspector iframe { display: block; width: 100%; min-height: 230px; border: 1px solid var(--line); border-radius: 6px; }
 .inspector hr { border: 0; border-bottom: 1px solid var(--line); }
-.directory { padding: 12px 16px; border-top: 1px solid var(--line); background: var(--paper); color: var(--muted); }
+.directory {
+  position: absolute; z-index: 2; top: 12px; left: 14px; width: min(375px, calc(100% - 28px));
+  max-height: calc(100% - 24px); overflow: auto; overscroll-behavior: contain; box-shadow: 0 6px 24px #18322f1c;
+}
+#directory-toggle[aria-expanded="true"] { background: var(--mint); border-color: var(--teal); }
+.layout-status {
+  position: absolute; bottom: 44px; left: 14px; max-width: calc(100% - 28px); padding: 4px 9px;
+  border: 1px solid var(--line); border-radius: 5px; background: var(--paper); pointer-events: none;
+}
+.layout-status:empty { display: none; }
 .directory ul { padding-inline-start: 22px; margin: 6px 0; }
 .directory li { margin: 4px 0; }
+@media (min-width: 761px) {
+  body { height: 100vh; height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr); overflow: hidden; }
+  .work { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+}
 @media (max-width: 760px) {
-  .header { padding: 9px 12px; }
+  .header { padding: 9px 12px; gap: 8px; }
+  .header-actions { gap: 7px; }
   .shell { grid-template-columns: minmax(0, 1fr); }
   .work { padding: 12px; border-right: 0; border-bottom: 1px solid var(--line); }
   .card { padding: 12px; }
@@ -119,7 +147,17 @@ summary { cursor: pointer; }
 </head><body>
 <header class="header">
   <div class="brand"><span class="brand-mark" aria-hidden="true"></span><div><h1>Work Navigator</h1><p>開発ワークスペース（サンプル）</p></div></div>
-  <div class="status" id="status" role="status">取得 2026-12-05T04:49:00Z</div>
+  <div class="header-actions">
+    <div class="status" id="status" role="status">取得 2026-12-05T04:49:00Z</div>
+    <details class="settings" id="display-settings" >
+      <summary id="settings-toggle" aria-label="表示設定" title="表示設定"><span aria-hidden="true">⚙︎</span></summary>
+      <div class="card settings-panel">
+        <h2>表示設定</h2>
+        <label><input id="auto-next" type="checkbox" checked> 完了後に次の候補へ移動</label>
+        <div class="row"><button id="edit" aria-pressed="false">配置を編集</button><button id="export">表示状態を保存</button></div>
+      </div>
+    </details>
+  </div>
 </header>
 <main class="shell">
   <aside class="work stack" aria-label="現在の仕事">
@@ -136,6 +174,7 @@ summary { cursor: pointer; }
         <button id="overview">全体地図</button><button id="focus" class="primary">現在地</button>
         <button id="back" aria-label="戻る" disabled>←</button>
         <button id="zoom-in" aria-label="拡大">＋</button><button id="zoom-out" aria-label="縮小">−</button>
+        <button id="directory-toggle" type="button" aria-expanded="false" aria-controls="directory">プロジェクトとタスクの一覧</button>
       </nav>
       <nav class="crumbs" id="crumbs" aria-label="パンくず"></nav>
     </div>
@@ -148,19 +187,14 @@ summary { cursor: pointer; }
         <g id="regions"></g><g id="edges" aria-hidden="true"></g><g id="nodes"></g>
       </svg>
       <output id="scale" class="scale" aria-label="地図の倍率"></output>
+      <small id="layout-status" class="layout-status" role="status"></small>
+      <section class="card directory" id="directory" aria-labelledby="directory-toggle" hidden><div id="directory-body"></div></section>
       <details class="mini" open><summary>ミニマップ</summary><svg id="mini-map" aria-label="ワークスペース内の現在の表示範囲" role="img"></svg></details>
       <section class="card inspector" id="inspector" aria-label="地図の詳細" hidden>
         <header><small>選択中の詳細</small><div class="row"><button id="fit-selection" type="button">対象へ移動</button><button id="close-inspector" type="button" aria-label="詳細を閉じる">閉じる</button></div></header>
         <div class="stack" id="inspector-body"></div>
       </section>
     </div>
-    <details class="directory" id="directory"><summary>プロジェクトとタスクの一覧</summary><div id="directory-body"></div></details>
-    <details class="directory" >
-      <summary>表示設定</summary>
-      <div class="row"><label><input id="auto-next" type="checkbox" checked> 完了後に次の候補へ移動</label>
-      <button id="edit" aria-pressed="false">配置を編集</button><button id="export">表示状態を保存</button>
-      <small id="layout-status" role="status"></small></div>
-    </details>
   </section>
 </main>
 <noscript><p>地図を操作するには JavaScript に対応したローカルブラウザで開いてください。</p></noscript>
@@ -814,12 +848,18 @@ function zoomAt(camera, viewport, point, requestedZoom) {
     event.preventDefault();
   });
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') back();
-    else if (animation || transitionTimer) cancelMotion();
+    if (event.key === 'Escape') {
+      if (settings.open) {
+        settings.open = false;
+        byId('settings-toggle').focus({ preventScroll: true });
+      } else if (!closeDirectory(true)) back();
+    } else if (animation || transitionTimer) cancelMotion();
   });
   document.addEventListener('pointerdown', event => {
     returnFocusId = null;
     if (!map.contains(event.target)) cancelMotion();
+    if (!settings.contains(event.target)) settings.open = false;
+    if (!directory.contains(event.target) && !directoryToggle.contains(event.target)) closeDirectory();
   });
   mini.addEventListener('click', event => {
     const transform = mini.getScreenCTM();
@@ -865,25 +905,48 @@ function zoomAt(camera, viewport, point, requestedZoom) {
     persist();
   });
 
-  const directory = byId('directory-body');
+  const settings = byId('display-settings');
+  const directory = byId('directory');
+  const directoryToggle = byId('directory-toggle');
+  settings.addEventListener('toggle', () => {
+    if (settings.open) closeDirectory();
+  });
+
+  function closeDirectory(restoreFocus = false) {
+    if (directory.hidden) return false;
+    directory.hidden = true;
+    directoryToggle.setAttribute('aria-expanded', 'false');
+    if (restoreFocus) directoryToggle.focus({ preventScroll: true });
+    return true;
+  }
+
   let directoryBuilt = false;
-  byId('directory').addEventListener('toggle', event => {
-    if (!event.currentTarget.open || directoryBuilt) return;
-    directoryBuilt = true;
-    function branch(item) {
-      const li = element('li');
-      li.append(itemButton(item));
-      const descendants = (children.get(item.id) ?? []).filter(child => !child.hidden);
-      if (descendants.length) {
-        const ul = element('ul');
-        ul.append(...descendants.map(branch));
-        li.append(ul);
+  directoryToggle.addEventListener('click', () => {
+    if (closeDirectory()) return;
+    settings.open = false;
+    if (!directoryBuilt) {
+      directoryBuilt = true;
+      function branch(item) {
+        const li = element('li');
+        li.append(button(item.title, () => {
+          closeDirectory();
+          show(item.id, { zoom: true, origin: directoryToggle });
+        }));
+        const descendants = (children.get(item.id) ?? []).filter(child => !child.hidden);
+        if (descendants.length) {
+          const ul = element('ul');
+          ul.append(...descendants.map(branch));
+          li.append(ul);
+        }
+        return li;
       }
-      return li;
+      const ul = element('ul');
+      ul.append(...[...nodes.values()].filter(node => node.kind === 'project').map(branch));
+      byId('directory-body').replaceChildren(ul);
     }
-    const ul = element('ul');
-    ul.append(...[...nodes.values()].filter(node => node.kind === 'project').map(branch));
-    directory.replaceChildren(ul);
+    directory.hidden = false;
+    directoryToggle.setAttribute('aria-expanded', 'true');
+    directory.querySelector('button')?.focus({ preventScroll: true });
   });
 
   function initialize() {

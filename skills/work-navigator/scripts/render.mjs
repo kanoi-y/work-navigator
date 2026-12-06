@@ -41,7 +41,17 @@ export function renderSpatial(model, layout, {
 </head><body>
 <header class="header">
   <div class="brand"><span class="brand-mark" aria-hidden="true"></span><div><h1>Work Navigator</h1><p>${html(model.name)}</p></div></div>
-  <div class="status" id="status" role="status">取得 ${html(model.capturedAt)}</div>
+  <div class="header-actions">
+    <div class="status" id="status" role="status">取得 ${html(model.capturedAt)}</div>
+    <details class="settings" id="display-settings" ${showLocalPaths ? '' : 'hidden'}>
+      <summary id="settings-toggle" aria-label="表示設定" title="表示設定"><span aria-hidden="true">⚙︎</span></summary>
+      <div class="card settings-panel">
+        <h2>表示設定</h2>
+        <label><input id="auto-next" type="checkbox" checked> 完了後に次の候補へ移動</label>
+        <div class="row"><button id="edit" aria-pressed="false">配置を編集</button><button id="export">表示状態を保存</button></div>
+      </div>
+    </details>
+  </div>
 </header>
 <main class="shell">
   <aside class="work stack" aria-label="現在の仕事">
@@ -58,6 +68,7 @@ export function renderSpatial(model, layout, {
         <button id="overview">全体地図</button><button id="focus" class="primary">現在地</button>
         <button id="back" aria-label="戻る" disabled>←</button>
         <button id="zoom-in" aria-label="拡大">＋</button><button id="zoom-out" aria-label="縮小">−</button>
+        <button id="directory-toggle" type="button" aria-expanded="false" aria-controls="directory">プロジェクトとタスクの一覧</button>
       </nav>
       <nav class="crumbs" id="crumbs" aria-label="パンくず"></nav>
     </div>
@@ -70,19 +81,14 @@ export function renderSpatial(model, layout, {
         <g id="regions"></g><g id="edges" aria-hidden="true"></g><g id="nodes"></g>
       </svg>
       <output id="scale" class="scale" aria-label="地図の倍率"></output>
+      <small id="layout-status" class="layout-status" role="status"></small>
+      <section class="card directory" id="directory" aria-labelledby="directory-toggle" hidden><div id="directory-body"></div></section>
       <details class="mini" open><summary>ミニマップ</summary><svg id="mini-map" aria-label="ワークスペース内の現在の表示範囲" role="img"></svg></details>
       <section class="card inspector" id="inspector" aria-label="地図の詳細" hidden>
         <header><small>選択中の詳細</small><div class="row"><button id="fit-selection" type="button">対象へ移動</button><button id="close-inspector" type="button" aria-label="詳細を閉じる">閉じる</button></div></header>
         <div class="stack" id="inspector-body"></div>
       </section>
     </div>
-    <details class="directory" id="directory"><summary>プロジェクトとタスクの一覧</summary><div id="directory-body"></div></details>
-    <details class="directory" ${showLocalPaths ? '' : 'hidden'}>
-      <summary>表示設定</summary>
-      <div class="row"><label><input id="auto-next" type="checkbox" checked> 完了後に次の候補へ移動</label>
-      <button id="edit" aria-pressed="false">配置を編集</button><button id="export">表示状態を保存</button>
-      <small id="layout-status" role="status"></small></div>
-    </details>
   </section>
 </main>
 <noscript><p>地図を操作するには JavaScript に対応したローカルブラウザで開いてください。</p></noscript>

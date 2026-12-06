@@ -72,7 +72,7 @@ test('offline Focus, keyboard, map overview and isolated artifact panels', { tim
   await page.getByRole('button', { name: '全体地図' }).press('Enter');
   await page.locator('#map .node.project').nth(2).waitFor();
   assert.ok(await page.locator('#map .edge.aggregate').count());
-  await page.locator('#directory > summary').press('Enter');
+  await page.locator('#directory-toggle').press('Enter');
   await page.locator('#directory-body').getByRole('button', { name: files.internal.name, exact: true }).press('Enter');
   await page.locator('#inspector').getByRole('heading', { name: files.internal.name, exact: true }).waitFor();
   assert.equal(await page.locator('#now h2').innerText(), activeTitle);
@@ -134,7 +134,7 @@ test('mobile offers Now, an accessible hierarchy and touch pan/zoom', { timeout:
   await session.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [point(100, 1), point(258, 2)] });
   await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
   await page.waitForFunction(previous => document.getElementById('scale').textContent !== previous, before);
-  await page.locator('#directory > summary').tap();
+  await page.locator('#directory-toggle').tap();
   await page.locator('#directory-body').getByRole('button', { name: files.internal.name, exact: true }).tap();
   await page.locator('#inspector').getByRole('heading', { name: files.internal.name, exact: true }).waitFor();
 });
@@ -143,7 +143,7 @@ test('dragging a Project exports positions without recording work state', { time
   const files = fixture(t);
   const page = await launch(t, { reducedMotion: 'reduce', viewport: { width: 1280, height: 820 } });
   await page.goto(files.generate('--view', 'workspace'));
-  await page.getByText('表示設定', { exact: true }).click();
+  await page.getByLabel('表示設定', { exact: true }).click();
   await page.getByRole('button', { name: '配置を編集' }).click();
   await page.locator('#map').scrollIntoViewIfNeeded();
   const firstProject = page.locator('#map .node.project[data-entity="project:internal"]');
@@ -154,6 +154,7 @@ test('dragging a Project exports positions without recording work state', { time
   await page.mouse.move(rect.x - 12, rect.y + 18, { steps: 5 });
   await page.mouse.up();
   await page.getByText('配置を変更しました').waitFor();
+  await page.getByLabel('表示設定', { exact: true }).click();
   const downloadEvent = page.waitForEvent('download');
   await page.getByRole('button', { name: '表示状態を保存' }).click();
   const saved = await (await downloadEvent).path();
@@ -246,4 +247,42 @@ test('対象へ移動 closes details and keeps the map zoomed to the selected pr
   await page.waitForFunction(entity => document.activeElement?.dataset.entity === entity, id);
   assert.ok(parseFloat(await scale.innerText()) > overviewZoom);
   assert.match(await page.locator('#crumbs').innerText(), new RegExp(files.internal.name));
+});
+
+test('desktop keeps the map, task directory and header settings within one viewport', { timeout: 15000 }, async t => {
+  const files = fixture(t);
+  files.active.why = (files.active.why + ' ').repeat(35);
+  const page = await launch(t, { reducedMotion: 'reduce', viewport: { width: 1280, height: 720 } });
+  await page.goto(files.generate('--view', 'workspace'));
+  const directory = page.getByRole('button', { name: 'プロジェクトとタスクの一覧' });
+  const settings = page.locator('.header').getByLabel('表示設定', { exact: true });
+  const map = page.locator('#map');
+
+  for (const viewport of [{ width: 1280, height: 720 }, { width: 1024, height: 600 }]) {
+    await page.setViewportSize(viewport);
+    const initialMap = await map.boundingBox();
+    assert.ok(initialMap.height > 200);
+    assert.ok(initialMap.y + initialMap.height <= viewport.height);
+    assert.equal(await map.evaluate(() => document.documentElement.scrollHeight), viewport.height);
+    assert.ok((await directory.boundingBox()).y < initialMap.y);
+    assert.ok((await settings.boundingBox()).y < initialMap.y);
+    assert.equal(await page.locator('.work').evaluate(work => work.scrollHeight > work.clientHeight), true);
+
+    await directory.click();
+    const directoryPanel = page.locator('#directory');
+    await directoryPanel.getByRole('button', { name: files.internal.name, exact: true }).waitFor();
+    assert.equal(await directoryPanel.evaluate(panel => panel.scrollHeight > panel.clientHeight), true);
+    const directoryBounds = await directoryPanel.boundingBox();
+    assert.ok(directoryBounds.y + directoryBounds.height <= viewport.height);
+    assert.deepEqual(await map.boundingBox(), initialMap);
+
+    await settings.click();
+    await page.getByLabel('完了後に次の候補へ移動').waitFor();
+    await directoryPanel.waitFor({ state: 'hidden' });
+    assert.equal(await map.evaluate(() => window.scrollY), 0);
+    assert.deepEqual(await map.boundingBox(), initialMap);
+    await page.keyboard.press('Escape');
+    await page.getByLabel('完了後に次の候補へ移動').waitFor({ state: 'hidden' });
+    assert.equal(await settings.evaluate(control => control === document.activeElement), true);
+  }
 });
