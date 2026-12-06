@@ -228,3 +228,22 @@ test('Escape restores keyboard focus to the redrawn map node', { timeout: 15000 
   await page.keyboard.press('Escape');
   await page.waitForFunction(entity => document.activeElement?.dataset.entity === entity, id);
 });
+
+test('対象へ移動 closes details and keeps the map zoomed to the selected project', { timeout: 15000 }, async t => {
+  const files = fixture(t);
+  const page = await launch(t, { reducedMotion: 'reduce', viewport: { width: 1280, height: 820 } });
+  await page.goto(files.generate('--view', 'workspace'));
+  const id = 'project:' + files.internal.id;
+  const node = page.locator('#map [data-entity="' + id + '"]');
+  const scale = page.locator('#scale');
+  await node.waitFor();
+  const overviewZoom = parseFloat(await scale.innerText());
+  await node.press('Enter');
+  const inspector = page.locator('#inspector');
+  await inspector.getByRole('heading', { name: files.internal.name, exact: true }).waitFor();
+  await inspector.getByRole('button', { name: '対象へ移動' }).click();
+  await inspector.waitFor({ state: 'hidden' });
+  await page.waitForFunction(entity => document.activeElement?.dataset.entity === entity, id);
+  assert.ok(parseFloat(await scale.innerText()) > overviewZoom);
+  assert.match(await page.locator('#crumbs').innerText(), new RegExp(files.internal.name));
+});

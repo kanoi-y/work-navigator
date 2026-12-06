@@ -617,9 +617,10 @@ export function spatialApp(data, geometry, createMapView, artifactDocument) {
   byId('focus').addEventListener('click', focusCurrent);
   byId('back').addEventListener('click', back);
   byId('fit-selection').addEventListener('click', () => {
-    if (!selected) return;
-    const origin = inspectorOrigin;
-    show(selected, { zoom: true, origin, focus: focused });
+    const destination = selected;
+    if (!destination) return;
+    show(destination, { zoom: true, focus: focused, inspect: false });
+    returnFocusId = destination;
   });
   byId('close-inspector').addEventListener('click', () => closeDetail());
   byId('zoom-in').addEventListener('click', () => zoomBy(1.25));

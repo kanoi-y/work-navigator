@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ja"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KPNnCgP89uMn7tM3Y+EoNRXC1va1Dht8mPkNhmxTjzg='; style-src 'unsafe-inline'; frame-src about:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-o0oTCdcLRQpTuonCleJ5KlKNspUl0Ky692Y+hQLsK2s='; style-src 'unsafe-inline'; frame-src about:; base-uri 'none'; form-action 'none'">
 <title>開発ワークスペース（サンプル） · Work Navigator</title><style>:root {
   color-scheme: light;
   --bg: #f6f7f4;
@@ -834,9 +834,10 @@ function zoomAt(camera, viewport, point, requestedZoom) {
   byId('focus').addEventListener('click', focusCurrent);
   byId('back').addEventListener('click', back);
   byId('fit-selection').addEventListener('click', () => {
-    if (!selected) return;
-    const origin = inspectorOrigin;
-    show(selected, { zoom: true, origin, focus: focused });
+    const destination = selected;
+    if (!destination) return;
+    show(destination, { zoom: true, focus: focused, inspect: false });
+    returnFocusId = destination;
   });
   byId('close-inspector').addEventListener('click', () => closeDetail());
   byId('zoom-in').addEventListener('click', () => zoomBy(1.25));
