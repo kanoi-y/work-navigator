@@ -2,17 +2,43 @@
 
 Claude Code用の統合Skill。GitHub Issuesを正本として、NOW（次の行動）・WHERE（現在地）・NEXT（暫定候補）を提示します。Anthropic APIキーの追加契約は不要です。Claude Codeの既存認証・利用枠を使い、GitHubは既存のghまたはMCP認証を使います。
 
-## 導入
+## インストール
 
-ZIPを展開し、`work-navigator` ディレクトリ全体を以下のいずれかへコピーします。v0.1を利用中なら旧Skillをバックアップしたうえでディレクトリごと置き換えてください。既存の運用設定やキャッシュは保持してください。
+Git と Claude Code が必要です。付属スクリプトには Node.js 18 以降を推奨します。追加の npm パッケージは不要です。
 
-- 個人用（全プロジェクト）: `~/.claude/skills/work-navigator/`
-- プロジェクト用: `<repo>/.claude/skills/work-navigator/`
-- Windowsの個人用: `%USERPROFILE%\.claude\skills\work-navigator\`
+### 個人用（すべてのプロジェクト）
 
-`SKILL.md` が上記ディレクトリ直下にあることを確認。既存のClaude Desktop Codeセッションから見つからない場合は新しいセッションを開く。Node.js 18以降を推奨（外部npmパッケージ不要）。GitHub CLIは `gh auth status` で確認。MCPで同等の取得が可能なら利用してもよい。
+macOS・Linux のターミナルで実行します。
 
-Claude DesktopのCodeタブで対象リポジトリを開き、`/work-navigator` を実行する。既存のCLAUDE.mdに `CLAUDE.addendum.md` の必要な項目を追記すれば、自然な完了報告のタイミングでも利用を促せる（強制ではない）。
+```sh
+git clone --depth 1 https://github.com/kanoi-y/work-navigator.git "$HOME/.claude/skills/work-navigator"
+```
+
+Windows の PowerShell で実行する場合は、次のコマンドを使います。
+
+```powershell
+git clone --depth 1 https://github.com/kanoi-y/work-navigator.git "$env:USERPROFILE/.claude/skills/work-navigator"
+```
+
+### プロジェクト用
+
+対象の Git リポジトリのルートで実行します。個人用とプロジェクト用のどちらかを選んでください。
+
+```sh
+git clone --depth 1 https://github.com/kanoi-y/work-navigator.git .claude/skills/work-navigator
+```
+
+`SKILL.md` と、実行に使う `scripts/`・`references/` がまとめて入ります。このリポジトリは `SKILL.md` を直下に置く構成のため、GitHub CLI のリポジトリ指定による `gh skill install` では検出できない場合があります。
+
+### 起動と更新
+
+1. GitHub CLI を使う場合は、`gh auth status` で認証を確認し、必要なら `gh auth login` を実行します。同等の情報を取得できる GitHub MCP も使えます。
+2. 対象リポジトリを Claude Code（Claude Desktop では Code タブ）で開き、`/work-navigator` を実行します。コマンドが表示されない場合は、新しいセッションを開いてください。
+3. 完了報告に合わせて利用を促したい場合は、[CLAUDE.addendum.md](CLAUDE.addendum.md) から必要な項目を対象リポジトリの `CLAUDE.md` に追記します。
+
+クローンで導入した個人用 Skill は、`git -C "$HOME/.claude/skills/work-navigator" pull --ff-only` で更新できます。Windows ではパスの `$HOME` を `$env:USERPROFILE` に、プロジェクト用ではパス全体を `.claude/skills/work-navigator` に置き換えます。
+
+ZIP などから導入した旧版がある場合は、既存の Skill ディレクトリを `.claude/skills/` の外にバックアップしてからクローンしてください。既存の運用設定やキャッシュは元の保存先に残してください。
 
 ## 複数プロジェクトの初期設定
 
@@ -37,17 +63,30 @@ Claudeに `/work-navigator workspace` と指示し、管理対象のリポジト
 
 ## 付属ファイル
 
-- `SKILL.md`: 統合ワークフロー
-- `CLAUDE.addendum.md`: 既存運用への追記例
-- `references/`: 状態取得、スキーマ、順位付け、UX、自動化の指針
-- `scripts/navigate.mjs`: 正規化済みJSONから決定論的に候補を計算し、HTMLを描画
-- `scripts/navigate.test.mjs`: Node標準テスト8件
-- `examples/snapshot.json`: 架空のデータ（固定時刻）
-- `examples/navigator.html`: 架空データによるプレビュー。実データとは接続しない。
+| ファイル | 内容 |
+|---|---|
+| [SKILL.md](SKILL.md)・[CLAUDE.addendum.md](CLAUDE.addendum.md) | Skill の手順と、既存運用への追記例 |
+| [references/](references/) | 状態取得、スキーマ、順位付け、UX、自動化の指針 |
+| [scripts/navigate.mjs](scripts/navigate.mjs)・[scripts/workspace.mjs](scripts/workspace.mjs) | 単一・複数プロジェクトの候補を計算し、HTML を生成 |
+| [scripts/](scripts/) の `*.test.mjs` | Node.js 標準のテスト |
+| [examples/](examples/) | 架空データの JSON と、生成済みの単一・複数プロジェクトの HTML |
 
 ## ローカルでの確認
 
-Skillのディレクトリで `node --test scripts/*.test.mjs` を実行。固定時刻のサンプルHTMLは `examples/navigator.html` をブラウザで開く。実際のスナップショットを計算するには `node scripts/workspace.mjs path/to/snapshot.json path/to/output` を実行する。サンプルJSONは固定時刻なので現在時刻で実行すると古いデータとして表示される（意図した安全動作）。実データに対して日時を書き換えて鮮度を偽装しない。
+Skill のディレクトリで、同梱のテストを実行できます。
+
+```sh
+node --test scripts/*.test.mjs
+```
+
+生成済みの [単一プロジェクト版](examples/navigator.html) と [複数プロジェクト版](examples/workspace.html) は、手元のブラウザで開けます。実データから出力する場合は、目的に応じて次のコマンドを使ってください。
+
+```sh
+node scripts/navigate.mjs path/to/snapshot.json path/to/output
+node scripts/workspace.mjs path/to/workspace.json path/to/output
+```
+
+サンプル JSON は取得日時が固定されているため、そのまま再計算すると古いデータとして扱われます。
 
 ## 実装範囲と制限
 
@@ -56,15 +95,8 @@ Skillのディレクトリで `node --test scripts/*.test.mjs` を実行。固�
 - 未実装: 常駐プロセス、Hooksの自動インストール、OSのAmbient表示、リアルタイム更新、連続アニメーション型ズームキャンバス、他セッションの自動起動・自動回答、GitHubへのHTMLからの書き込み。HTMLは読み取り専用スナップショット。Artifactが使えない場合はローカルHTMLを使用。
 - 旧版と複数プロジェクトの単体テストを実行できます。Claude Desktop実機や実リポジトリでのE2E確認は未実施。優先順位、15分の鮮度閾値は初期設定で、最適性を実証したものではない。
 
-## v0.2 追加ファイル
-
-- `scripts/workspace.mjs`: v2計算・階層型HTML（v1も処理可能）
-- `scripts/workspace.test.mjs`: 複数プロジェクトの回帰テスト
-- `examples/workspace.json`: 3プロジェクトの架空データ
-- `examples/workspace.html`: 操作可能なデモ（読み取り専用）
-- `references/workspace.md`: スコープ・優先順位・状態契約・UX
-
 ## 参考
+
 - https://code.claude.com/docs/en/skills
 - https://code.claude.com/docs/en/desktop
 - https://code.claude.com/docs/en/hooks
