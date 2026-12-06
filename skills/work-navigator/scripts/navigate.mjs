@@ -1,25 +1,34 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
+import {components} from './dependencies.mjs';
 const states=new Set(['done','canceled','ready','running','verifying','human_wait','blocked','unknown']);
 const fail=m=>{throw new Error(m)};
 const date=v=>typeof v==='string'&&Number.isFinite(Date.parse(v));
-const url=v=>typeof v==='string'&&/^https?:\/\//i.test(v);
+function url(value) {
+ if (typeof value !== 'string') return false;
+ try {
+  const parsed = new URL(value);
+  return ['http:', 'https:'].includes(parsed.protocol) && !parsed.username && !parsed.password;
+ } catch {
+  return false;
+ }
+}
 const str=v=>typeof v==='string'&&v.trim().length>0;
 const strs=v=>Array.isArray(v)&&v.every(str);
 export function calculate(s,now=Date.now()){
  if(s.schemaVersion!==1||!str(s.repository)||!date(s.capturedAt)||!['complete','partial','unknown'].includes(s.coverage)||!Array.isArray(s.issues)||!Array.isArray(s.actions)||!strs(s.gaps)||!(s.goal===null||str(s.goal)))fail('Invalid snapshot header');
  const m=new Map();for(const i of s.issues){if(!str(i.id)||!str(i.title)||!url(i.url)||!states.has(i.state)||!strs(i.dependsOn)||!['known','unknown'].includes(i.dependencyStatus)||m.has(i.id))fail('Invalid or duplicate issue: '+i.id);m.set(i.id,i)}
- const gaps=[...s.gaps], cycles=new Set(), visiting=new Set(), visited=new Set();
- function visit(id,trail=[]){if(visiting.has(id)){for(const k of trail.slice(trail.indexOf(id)))cycles.add(k);return;}if(visited.has(id)||!m.has(id))return;visiting.add(id);for(const d of m.get(id).dependsOn)visit(d,[...trail,id]);visiting.delete(id);visited.add(id)}
- for(const id of m.keys())visit(id);
+ const gaps=[...s.gaps];
+ const cycles=new Set(components(s.issues).filter(group=>group.length>1||m.get(group[0]).dependsOn.includes(group[0])).flat());
  const issueDone=id=>m.get(id)?.state==='done'&&!cycles.has(id);
+ const dependencyKnown=id=>m.has(id)&&m.get(id).state!=='unknown'&&!cycles.has(id);
  for(const i of m.values()){if(i.dependencyStatus==='unknown'||i.dependsOn.some(d=>!m.has(d)))gaps.push(i.id+' の依存関係が未確認');if(i.state==='unknown')gaps.push(i.id+' の状態が未確認');}
  if(cycles.size)gaps.push('循環依存: '+[...cycles].join(', '));
  const ids=new Set();const candidates=[];
  for(const a of s.actions){if(!str(a.id)||ids.has(a.id)||!str(a.title)||!str(a.issueId)||!['decision','review','planning','external','investigation'].includes(a.kind)||!['human','ai','unknown'].includes(a.owner)||!['ready','pending','done','deferred','unknown'].includes(a.state)||!Number.isInteger(a.priority)||a.priority<0||a.priority>3||typeof a.urgent!=='boolean'||typeof a.contextMatch!=='boolean'||!strs(a.requires)||!strs(a.unlocks)||!str(a.why)||!str(a.doneWhen)||!Array.isArray(a.evidence)||!a.evidence.every(url)||!['ready','missing','stale'].includes(a.packetStatus)||!(a.readySince===null||date(a.readySince)))fail('Invalid or duplicate action: '+a.id);ids.add(a.id);
  if(a.owner==='unknown'||a.state==='unknown'||!m.has(a.issueId)||a.requires.some(d=>!m.has(d)))gaps.push(a.id+' の担当・状態・前提に未確認事項');
- if(a.owner!=='human'||a.state!=='ready'||!a.evidence.length||!m.has(a.issueId)||['done','canceled','unknown'].includes(m.get(a.issueId).state)||cycles.has(a.issueId)||!a.requires.every(issueDone))continue;
+ if(a.owner!=='human'||a.state!=='ready'||!a.evidence.length||!m.has(a.issueId)||['done','canceled','unknown'].includes(m.get(a.issueId).state)||cycles.has(a.issueId)||m.get(a.issueId).dependencyStatus!=='known'||!m.get(a.issueId).dependsOn.every(dependencyKnown)||!a.requires.every(issueDone))continue;
  const unlocked=[...new Set(a.unlocks)].filter(id=>m.has(id)&&!['done','canceled','unknown'].includes(m.get(id).state)&&!cycles.has(id)&&m.get(id).dependencyStatus==='known'&&m.get(id).dependsOn.every(d=>d===a.issueId||issueDone(d))&&m.get(id).dependsOn.includes(a.issueId));candidates.push({...a,unlocks:unlocked});}
  const age=now-Date.parse(s.capturedAt);const stale=age>15*60*1000||age< -60000;
  if(stale)gaps.push('取得時刻が古いか未来です。再取得してください。');
@@ -27,7 +36,7 @@ export function calculate(s,now=Date.now()){
  const active=candidates.find(a=>a.id===s.activeActionId);if(active&&(!candidates[0]?.urgent||active.urgent)){candidates.splice(candidates.indexOf(active),1);candidates.unshift(active)}else if(s.activeActionId&&!active)gaps.push('現在のActionが有効な候補にないため再確認が必要');
  const issues=s.issues.map(i=>({...i,canStart:i.state==='ready'&&i.dependencyStatus==='known'&&!cycles.has(i.id)&&i.dependsOn.every(issueDone)}));
  const incomplete=s.coverage!=='complete'||gaps.length>0;
- return {repository:s.repository,goal:s.goal,capturedAt:s.capturedAt,coverage:s.coverage,gaps:[...new Set(gaps)],stale,now:stale?null:candidates[0]??null,next:stale?[]:candidates.slice(1,3),candidateCount:stale?null:candidates.length,candidates:stale?[]:candidates,issues,doneCount:issues.filter(i=>i.state==='done').length,totalCount:issues.filter(i=>i.state!=='canceled').length,message:stale?'状態を再取得してください':!candidates.length?(incomplete?'状態確認が必要です':'現時点で確認された人間向けActionはありません'):incomplete?'確認できた範囲での候補です':'確認済みの候補です'};
+ return {repository:s.repository,goal:s.goal,capturedAt:s.capturedAt,coverage:s.coverage,gaps:[...new Set(gaps)],stale,now:stale?null:candidates[0]??null,next:stale?[]:candidates.slice(1,3),candidateCount:stale?null:candidates.length,cycleIssueIds:[...cycles],candidates:stale?[]:candidates,issues,doneCount:issues.filter(i=>i.state==='done').length,totalCount:issues.filter(i=>i.state!=='canceled').length,message:stale?'状態を再取得してください':!candidates.length?(incomplete?'状態確認が必要です':'現時点で確認された人間向けActionはありません'):incomplete?'確認できた範囲での候補です':'確認済みの候補です'};
 }
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const labels={done:'完了',canceled:'中止',ready:'着手候補',running:'AI実行中',verifying:'検証中',human_wait:'人間待ち',blocked:'依存待ち',unknown:'未確認'};

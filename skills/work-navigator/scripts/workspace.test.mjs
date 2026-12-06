@@ -12,12 +12,12 @@ test('cross-project dependencies block until done',()=>{const s=fixture();s.proj
 test('cross-project cycle is detected',()=>{const s=fixture();s.projects[0].issues[0].dependsOn=['example/platform#21'];s.projects[2].issues[0].dependsOn=['example/shop#10'];assert.ok(calculateWorkspace(s,now).gaps.some(g=>g.includes('循環依存')))});
 test('duplicate ownership rejected',()=>{const s=fixture();s.projects[1].repositories.push('example/shop');s.projects[1].issues.push(s.projects[0].issues[0]);assert.throws(()=>calculateWorkspace(s,now))});
 test('global stale suppresses now',()=>{assert.equal(calculateWorkspace(fixture(),now+3600000).now,null)});
-test('HTML focus default; other levels hidden; cross links and escaping',()=>{const s=fixture();s.projects[1].name='<script>alert(1)</script>';const html=renderWorkspace(calculateWorkspace(s,now));assert.match(html,/data-panel="overview"[^>]* hidden/);assert.match(html,/data-panel="focus"/);assert.match(html,/data-panel="issue:example\/platform#23"/);assert.match(html,/&lt;script&gt;alert/);assert.ok(!html.includes('<script>alert'))});
+test('HTML defaults to Focus and serializes untrusted strings as text',()=>{const s=fixture();s.projects[1].name='<script>alert(1)</script>';const html=renderWorkspace(calculateWorkspace(s,now));assert.match(html,/"view":"focus"/);assert.match(html,/"id":"task:example\/platform#23"/);assert.ok(html.includes('\\u003cscript\\u003ealert(1)'));assert.ok(!html.includes('<script>alert'))});
 
 const workspaceScript = fileURLToPath(new URL('./workspace.mjs', import.meta.url));
 const workspaceExample = fileURLToPath(new URL('../examples/workspace.json', import.meta.url));
 
-test('Sites export contains the same interactive HTML as local output and no JSON', (t) => {
+test('Sites export contains the interactive map without local view state or JSON files', (t) => {
   const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'work-navigator-'));
   t.after(() => fs.rmSync(temp, { recursive: true, force: true }));
   const local = path.join(temp, 'local');
@@ -28,12 +28,13 @@ test('Sites export contains the same interactive HTML as local output and no JSO
     assert.equal(result.status, 0, result.stderr);
   }
 
-  assert.deepEqual(fs.readdirSync(local).sort(), ['navigation.json', 'navigator.html']);
+  assert.deepEqual(fs.readdirSync(local).sort(), ['layout.json', 'navigation.json', 'navigator.html']);
   assert.deepEqual(fs.readdirSync(site), ['dist']);
   assert.deepEqual(fs.readdirSync(path.join(site, 'dist')), ['index.html']);
   const html = fs.readFileSync(path.join(site, 'dist/index.html'), 'utf8');
-  assert.equal(html, fs.readFileSync(path.join(local, 'navigator.html'), 'utf8'));
-  assert.match(html, /data-panel="overview"/);
+  assert.match(html, /id="map"/);
+  assert.match(html, /"personal":false/);
+  assert.match(fs.readFileSync(path.join(local, 'navigator.html'), 'utf8'), /"personal":true/);
   assert.match(html, /script-src 'sha256-/);
 });
 
