@@ -4,45 +4,34 @@ Claude Code用の統合Skill。GitHub Issuesを正本として、NOW（次の行
 
 ## インストール
 
-Git と Claude Code が必要です。付属スクリプトには Node.js 18 以降を推奨します。追加の npm パッケージは不要です。
+[GitHub CLI](https://cli.github.com/) の `gh skill` が使えるバージョンと、Claude Code が必要です。`gh auth status` で認証を確認し、必要なら `gh auth login` を実行してください。付属スクリプトには Node.js 18 以降を推奨します。追加の npm パッケージは不要です。
 
 ### 個人用（すべてのプロジェクト）
 
-macOS・Linux のターミナルで実行します。
-
 ```sh
-git clone --depth 1 https://github.com/kanoi-y/work-navigator.git "$HOME/.claude/skills/work-navigator"
-```
-
-Windows の PowerShell で実行する場合は、次のコマンドを使います。
-
-```powershell
-git clone --depth 1 https://github.com/kanoi-y/work-navigator.git "$env:USERPROFILE/.claude/skills/work-navigator"
+gh skill install kanoi-y/work-navigator work-navigator --agent claude-code --scope user
 ```
 
 ### プロジェクト用
 
-対象の Git リポジトリのルートで実行します。個人用とプロジェクト用のどちらかを選んでください。
+対象の Git リポジトリのルートで実行します。
 
 ```sh
-git clone --depth 1 https://github.com/kanoi-y/work-navigator.git .claude/skills/work-navigator
+gh skill install kanoi-y/work-navigator work-navigator --agent claude-code --scope project
 ```
 
-`SKILL.md` と、実行に使う `scripts/`・`references/` がまとめて入ります。このリポジトリは `SKILL.md` を直下に置く構成のため、GitHub CLI のリポジトリ指定による `gh skill install` では検出できない場合があります。
+個人用とプロジェクト用のコマンドは、macOS・Linux・Windows で共通です。`SKILL.md` に加え、付属スクリプト、参照資料、サンプルも一緒にインストールされます。
 
 ### 起動と更新
 
-1. GitHub CLI を使う場合は、`gh auth status` で認証を確認し、必要なら `gh auth login` を実行します。同等の情報を取得できる GitHub MCP も使えます。
-2. 対象リポジトリを Claude Code（Claude Desktop では Code タブ）で開き、`/work-navigator` を実行します。コマンドが表示されない場合は、新しいセッションを開いてください。
-3. 完了報告に合わせて利用を促したい場合は、[CLAUDE.addendum.md](CLAUDE.addendum.md) から必要な項目を対象リポジトリの `CLAUDE.md` に追記します。
+1. 対象リポジトリを Claude Code（Claude Desktop では Code タブ）で開き、`/work-navigator` を実行します。コマンドが表示されない場合は、新しいセッションを開いてください。
+2. 完了報告に合わせて利用を促したい場合は、[CLAUDE.addendum.md](skills/work-navigator/CLAUDE.addendum.md) から必要な項目を対象リポジトリの `CLAUDE.md` に追記します。
 
-クローンで導入した個人用 Skill は、`git -C "$HOME/.claude/skills/work-navigator" pull --ff-only` で更新できます。Windows ではパスの `$HOME` を `$env:USERPROFILE` に、プロジェクト用ではパス全体を `.claude/skills/work-navigator` に置き換えます。
-
-ZIP などから導入した旧版がある場合は、既存の Skill ディレクトリを `.claude/skills/` の外にバックアップしてからクローンしてください。既存の運用設定やキャッシュは元の保存先に残してください。
+`gh skill install` で入れた Skill は `gh skill update work-navigator` で更新できます。ZIP やクローンから導入した旧版がある場合は、既存の Skill ディレクトリを `.claude/skills/` の外にバックアップしてからインストールしてください。既存の運用設定やキャッシュは元の保存先に残してください。
 
 ## 複数プロジェクトの初期設定
 
-Claudeに `/work-navigator workspace` と指示し、管理対象のリポジトリ、プロジェクト名、目標、優先度を伝えます。例：EC (OWNER/shop)、社内ツール (OWNER/internal)、共通基盤 (OWNER/platform)。未指定の対象は勝手に探索しません。登録済みワークスペースがある場合、通常の `/work-navigator` は全体から次の1件を選びます。詳細は `references/workspace.md`。
+Claudeに `/work-navigator workspace` と指示し、管理対象のリポジトリ、プロジェクト名、目標、優先度を伝えます。例：EC (OWNER/shop)、社内ツール (OWNER/internal)、共通基盤 (OWNER/platform)。未指定の対象は勝手に探索しません。登録済みワークスペースがある場合、通常の `/work-navigator` は全体から次の1件を選びます。詳細は [複数プロジェクトの設定](skills/work-navigator/references/workspace.md) を参照してください。
 
 ## 操作
 
@@ -65,21 +54,21 @@ Claudeに `/work-navigator workspace` と指示し、管理対象のリポジト
 
 | ファイル | 内容 |
 |---|---|
-| [SKILL.md](SKILL.md)・[CLAUDE.addendum.md](CLAUDE.addendum.md) | Skill の手順と、既存運用への追記例 |
-| [references/](references/) | 状態取得、スキーマ、順位付け、UX、自動化の指針 |
-| [scripts/navigate.mjs](scripts/navigate.mjs)・[scripts/workspace.mjs](scripts/workspace.mjs) | 単一・複数プロジェクトの候補を計算し、HTML を生成 |
-| [scripts/](scripts/) の `*.test.mjs` | Node.js 標準のテスト |
-| [examples/](examples/) | 架空データの JSON と、生成済みの単一・複数プロジェクトの HTML |
+| [SKILL.md](skills/work-navigator/SKILL.md)・[CLAUDE.addendum.md](skills/work-navigator/CLAUDE.addendum.md) | Skill の手順と、既存運用への追記例 |
+| [references/](skills/work-navigator/references/) | 状態取得、スキーマ、順位付け、UX、自動化の指針 |
+| [scripts/navigate.mjs](skills/work-navigator/scripts/navigate.mjs)・[scripts/workspace.mjs](skills/work-navigator/scripts/workspace.mjs) | 単一・複数プロジェクトの候補を計算し、HTML を生成 |
+| [scripts/](skills/work-navigator/scripts/) の `*.test.mjs` | Node.js 標準のテスト |
+| [examples/](skills/work-navigator/examples/) | 架空データの JSON と、生成済みの単一・複数プロジェクトの HTML |
 
 ## ローカルでの確認
 
-Skill のディレクトリで、同梱のテストを実行できます。
+クローンした場合は `skills/work-navigator/`、インストール済みの場合は `.claude/skills/work-navigator/`（個人用はホームディレクトリ配下）を開きます。Skill のディレクトリで、同梱のテストを実行できます。
 
 ```sh
 node --test scripts/*.test.mjs
 ```
 
-生成済みの [単一プロジェクト版](examples/navigator.html) と [複数プロジェクト版](examples/workspace.html) は、手元のブラウザで開けます。実データから出力する場合は、目的に応じて次のコマンドを使ってください。
+生成済みの [単一プロジェクト版](skills/work-navigator/examples/navigator.html) と [複数プロジェクト版](skills/work-navigator/examples/workspace.html) は、手元のブラウザで開けます。実データから出力する場合は、目的に応じて次のコマンドを使ってください。
 
 ```sh
 node scripts/navigate.mjs path/to/snapshot.json path/to/output
@@ -97,6 +86,7 @@ node scripts/workspace.mjs path/to/workspace.json path/to/output
 
 ## 参考
 
+- [GitHub CLI の Skill インストール](https://cli.github.com/manual/gh_skill_install)
 - https://code.claude.com/docs/en/skills
 - https://code.claude.com/docs/en/desktop
 - https://code.claude.com/docs/en/hooks
