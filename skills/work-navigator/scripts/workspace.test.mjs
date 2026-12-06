@@ -1,3 +1,7 @@
+import { spawnSync } from 'node:child_process';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import {test} from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import {calculateWorkspace,renderWorkspace} from './workspace.mjs';
 const fixture=()=>JSON.parse(fs.readFileSync(new URL('../examples/workspace.json',import.meta.url),'utf8'));const now=Date.parse('2026-12-05T04:50:00Z');
 test('global now, project metadata and all candidates',()=>{const n=calculateWorkspace(fixture(),now);assert.equal(n.now.projectId,'shop');assert.equal(n.projects.length,3);assert.equal(n.candidateCount,5);assert.equal(n.projects[1].candidates.length,1)});
@@ -9,3 +13,65 @@ test('cross-project cycle is detected',()=>{const s=fixture();s.projects[0].issu
 test('duplicate ownership rejected',()=>{const s=fixture();s.projects[1].repositories.push('example/shop');s.projects[1].issues.push(s.projects[0].issues[0]);assert.throws(()=>calculateWorkspace(s,now))});
 test('global stale suppresses now',()=>{assert.equal(calculateWorkspace(fixture(),now+3600000).now,null)});
 test('HTML focus default; other levels hidden; cross links and escaping',()=>{const s=fixture();s.projects[1].name='<script>alert(1)</script>';const html=renderWorkspace(calculateWorkspace(s,now));assert.match(html,/data-panel="overview"[^>]* hidden/);assert.match(html,/data-panel="focus"/);assert.match(html,/data-panel="issue:example\/platform#23"/);assert.match(html,/&lt;script&gt;alert/);assert.ok(!html.includes('<script>alert'))});
+
+const workspaceScript = fileURLToPath(new URL('./workspace.mjs', import.meta.url));
+const workspaceExample = fileURLToPath(new URL('../examples/workspace.json', import.meta.url));
+
+test('Sites export contains the same interactive HTML as local output and no JSON', (t) => {
+  const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'work-navigator-'));
+  t.after(() => fs.rmSync(temp, { recursive: true, force: true }));
+  const local = path.join(temp, 'local');
+  const site = path.join(temp, 'site');
+
+  for (const args of [[local], [site, '--site']]) {
+    const result = spawnSync(process.execPath, [workspaceScript, workspaceExample, ...args], { encoding: 'utf8' });
+    assert.equal(result.status, 0, result.stderr);
+  }
+
+  assert.deepEqual(fs.readdirSync(local).sort(), ['navigation.json', 'navigator.html']);
+  assert.deepEqual(fs.readdirSync(site), ['dist']);
+  assert.deepEqual(fs.readdirSync(path.join(site, 'dist')), ['index.html']);
+  const html = fs.readFileSync(path.join(site, 'dist/index.html'), 'utf8');
+  assert.equal(html, fs.readFileSync(path.join(local, 'navigator.html'), 'utf8'));
+  assert.match(html, /data-panel="overview"/);
+  assert.match(html, /script-src 'sha256-/);
+});
+
+test('Sites export refuses an existing directory without changing its contents', (t) => {
+  const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'work-navigator-'));
+  t.after(() => fs.rmSync(temp, { recursive: true, force: true }));
+  fs.writeFileSync(path.join(temp, 'private.json'), '{}');
+
+  const result = spawnSync(process.execPath, [workspaceScript, workspaceExample, temp, '--site'], { encoding: 'utf8' });
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /new output directory/);
+  assert.deepEqual(fs.readdirSync(temp), ['private.json']);
+});
+
+test('Sites export omits local decision-packet paths for both snapshot formats', (t) => {
+  const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'work-navigator-'));
+  t.after(() => fs.rmSync(temp, { recursive: true, force: true }));
+  const privatePath = '/private/work-navigator/decision.md';
+
+  for (const filename of ['snapshot.json', 'workspace.json']) {
+    const input = new URL('../examples/' + filename, import.meta.url);
+    const snapshot = JSON.parse(fs.readFileSync(input, 'utf8'));
+    snapshot.capturedAt = new Date().toISOString();
+    for (const project of snapshot.projects ?? [snapshot]) {
+      project.capturedAt = snapshot.capturedAt;
+      for (const action of project.actions) action.packetPath = privatePath;
+    }
+    const source = path.join(temp, filename);
+    fs.writeFileSync(source, JSON.stringify(snapshot));
+    const local = path.join(temp, filename + '-local');
+    const site = path.join(temp, filename + '-site');
+
+    for (const args of [[local], [site, '--site']]) {
+      const result = spawnSync(process.execPath, [workspaceScript, source, ...args], { encoding: 'utf8' });
+      assert.equal(result.status, 0, result.stderr);
+    }
+
+    assert.ok(fs.readFileSync(path.join(local, 'navigator.html'), 'utf8').includes(privatePath));
+    assert.ok(!fs.readFileSync(path.join(site, 'dist/index.html'), 'utf8').includes(privatePath));
+  }
+});

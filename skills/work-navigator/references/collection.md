@@ -9,7 +9,7 @@
 - 関連Issueの本文・コメントは `gh issue view NUMBER --json number,title,body,comments,state,stateReason,url,updatedAt`。対象範囲に必要なものを読む。個人情報・秘密情報をHTMLに複製しない。
 - 先行依存は `gh api --paginate repos/OWNER/REPO/issues/NUMBER/dependencies/blocked_by`。新しいghなら `gh issue view NUMBER --json blockedBy,blocking` も使用可能。依存先が対象外なら状態を別途取得するか unknown にする。親子関係は依存関係とは別。
 - `gh pr list --state all --limit 100 --json number,title,state,isDraft,headRefName,headRefOid,url,reviewDecision,statusCheckRollup,closingIssuesReferences,updatedAt`。対象PRの最新SHAと必須チェック・レビュー条件を確認。チェックがないことを全合格としない。PRとIssueの紐付けは明示的な参照を優先。Draftや失敗中のPRを人間の通常レビューへ送らない。
-- Claude Codeのセッション横断機能が当該環境で利用可能か確認する。対象Issueとの明示的な紐付けと、現在の状態・最後の更新時刻を取得。使えない場合は Issue/PR上の明示的な報告に限定し、稼働状況を unknown とする。Stopイベントだけで完了と判定しない。
+- 現在のホストで、対象セッションを読み取る機能が使えるか確認する。Codexでは、利用可能なら対象が特定できるチャットの状態を参照する。Claude Codeでは対応するセッション情報を使う。関係のないチャットやローカルの履歴ファイルを横断検索しない。対象Issueとの明示的な紐付けと、現在の状態・最後の更新時刻を取得。使えない場合は Issue/PR上の明示的な報告に限定し、稼働状況を unknown とする。Stopイベントだけで完了と判定しない。
 
 ## 正規化
 既存のラベル・Projectフィールド・運用規約を優先し、追加ラベルを自動作成しない。closed + completed は完了候補だが、目標の受け入れ条件が未達なら done としない。not_planned は canceled とし、成功数に含めない。Issueの優先度が未指定なら default 2（仮）と明示。AIの依存関係・優先度の提案は確認済み値と分ける。未知を正常・完了・待機と同一視しない。
