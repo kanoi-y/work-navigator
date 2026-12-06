@@ -596,6 +596,7 @@ export function spatialApp(data, geometry, createMapView, artifactDocument) {
     else return;
     event.preventDefault();
   });
+  // Interrupt previous motion before map shortcuts can start a new animation.
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape') {
       if (settings.open) {
@@ -603,7 +604,7 @@ export function spatialApp(data, geometry, createMapView, artifactDocument) {
         byId('settings-toggle').focus({ preventScroll: true });
       } else if (!closeDirectory(true)) back();
     } else if (animation || transitionTimer) cancelMotion();
-  });
+  }, { capture: true });
   document.addEventListener('pointerdown', event => {
     returnFocusId = null;
     if (!map.contains(event.target)) cancelMotion();

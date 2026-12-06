@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ja"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VVSQwoqtlHDfG3ghbFzi+tHckEJ10F26f3BRxqU3Byg='; style-src 'unsafe-inline'; frame-src about:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kTYqoDnIxYgklvzkC58baFxe2/dCt2fpL0QfGL/x47Y='; style-src 'unsafe-inline'; frame-src about:; base-uri 'none'; form-action 'none'">
 <title>開発ワークスペース（サンプル） · Work Navigator</title><style>:root {
   color-scheme: light;
   --bg: #f6f7f4;
@@ -847,6 +847,7 @@ function zoomAt(camera, viewport, point, requestedZoom) {
     else return;
     event.preventDefault();
   });
+  // Interrupt previous motion before map shortcuts can start a new animation.
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape') {
       if (settings.open) {
@@ -854,7 +855,7 @@ function zoomAt(camera, viewport, point, requestedZoom) {
         byId('settings-toggle').focus({ preventScroll: true });
       } else if (!closeDirectory(true)) back();
     } else if (animation || transitionTimer) cancelMotion();
-  });
+  }, { capture: true });
   document.addEventListener('pointerdown', event => {
     returnFocusId = null;
     if (!map.contains(event.target)) cancelMotion();

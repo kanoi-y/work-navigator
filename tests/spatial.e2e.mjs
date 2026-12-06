@@ -286,3 +286,28 @@ test('desktop keeps the map, task directory and header settings within one viewp
     assert.equal(await settings.evaluate(control => control === document.activeElement), true);
   }
 });
+
+test('Shift+Enter and Shift+Space animate the map to the selected project', { timeout: 15000 }, async t => {
+  const files = fixture(t);
+  const page = await launch(t, { reducedMotion: 'no-preference', viewport: { width: 1280, height: 820 } });
+  const url = files.generate('--view', 'workspace');
+  const node = page.locator('#map [data-entity="project:' + files.internal.id + '"]');
+  const scale = page.locator('#scale');
+
+  for (const shortcut of ['Shift+Enter', 'Shift+Space']) {
+    await page.goto(url);
+    await node.waitFor();
+    const overviewZoom = parseFloat(await scale.innerText());
+
+    await node.press(shortcut);
+
+    await page.locator('#inspector').getByRole('heading', { name: files.internal.name, exact: true }).waitFor();
+    await page.waitForFunction(({ overviewZoom, projectId }) => {
+      const zoom = parseFloat(document.getElementById('scale').textContent);
+      const map = document.getElementById('map').getBoundingClientRect();
+      const region = document.querySelector('[data-entity="project:' + projectId + '"] rect').getBoundingClientRect();
+      return zoom > overviewZoom && Math.abs(region.x + region.width / 2 - (map.x + map.width / 2)) < 1
+        && Math.abs(region.y + region.height / 2 - (map.y + map.height / 2)) < 1;
+    }, { overviewZoom, projectId: files.internal.id });
+  }
+});
