@@ -1,0 +1,10 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import {calculate,render} from './navigate.mjs';
+const fixture=()=>JSON.parse(fs.readFileSync(new URL('../examples/snapshot.json',import.meta.url),'utf8'));const now=Date.parse('2026-12-05T04:50:00Z');
+test('prioritizes decision and two direct unlocks',()=>{let n=calculate(fixture(),now);assert.match(n.now.id,/#142/);assert.equal(n.now.unlocks.length,2);assert.equal(n.next.length,2)});
+test('preserves active action unless urgent',()=>{let s=fixture();s.activeActionId=s.actions[1].id;assert.equal(calculate(s,now).now.id,s.activeActionId);s.actions[0].urgent=true;assert.equal(calculate(s,now).now.id,s.actions[0].id)});
+test('done, deferred and AI actions are not candidates',()=>{let s=fixture();s.actions[0].state='done';s.actions[1].state='deferred';s.actions[2].owner='ai';assert.equal(calculate(s,now).now,null)});
+test('unknown dependency and partial data do not imply no work',()=>{let s=fixture();s.coverage='partial';s.actions.forEach(a=>a.requires=['missing']);let n=calculate(s,now);assert.equal(n.now,null);assert.match(n.message,/状態確認/)});
+test('stale snapshot cannot recommend action',()=>{let n=calculate(fixture(),now+3600000);assert.equal(n.stale,true);assert.equal(n.now,null)});
+test('cycle detected and excluded',()=>{let s=fixture();s.issues[0].dependsOn=[s.issues[1].id];let n=calculate(s,now);assert.ok(n.gaps.some(x=>x.includes('循環依存')));assert.equal(n.now,null)});
+test('HTML escapes data',()=>{let s=fixture();s.actions[0].title='<script>alert(1)</script>';let html=render(calculate(s,now));assert.ok(html.includes('&lt;script&gt;'));assert.ok(!html.includes('<script>'))});
+test('reject duplicate ids',()=>{let s=fixture();s.actions.push(s.actions[0]);assert.throws(()=>calculate(s,now))});
