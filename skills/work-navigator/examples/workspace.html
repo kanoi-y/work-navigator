@@ -1,1 +1,1241 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-83zuGpmCYKjHlwaEcdRLcqPRUtmI9Ivkx6MPaxDtaUA='; base-uri 'none'; form-action 'none'"><title>Work Navigator Workspace</title><style>:root{color-scheme:light dark;--bg:#f3f5f8;--panel:#fff;--line:#dce3eb;--text:#243247;--muted:#5c6c80;--soft:#edf1f5;--accent:#235eae;--attention:#9a5b0a;--ok:#217c60}*{box-sizing:border-box}body{margin:0 auto;padding:22px;max-width:1140px;background:var(--bg);color:var(--text);font:15px/1.65 system-ui,sans-serif}header{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}h1{font-size:22px;margin:0}h2{font-size:25px;line-height:1.45;margin:.35em 0}h3{font-size:15px;margin:1.2em 0 .4em}p{margin:.5em 0}main:focus{outline:none}button{font:inherit;cursor:pointer;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:8px 13px;text-align:left}button:disabled{opacity:.4;cursor:default}button:focus-visible,a:focus-visible,g:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.primary{background:var(--accent);border-color:var(--accent);color:white;font-weight:600}.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0;align-items:center}.toolbar [aria-current=page]{background:var(--soft);font-weight:700;border-color:var(--accent)}.panel{border:1px solid var(--line);background:var(--panel);padding:20px;border-radius:14px;margin:12px 0;min-width:0}.eyebrow,.muted,small{font-size:12px;color:var(--muted)}.eyebrow{font-weight:600;letter-spacing:.06em}.ambient{font-size:12px;border:1px solid var(--line);border-radius:30px;padding:6px 12px}.attention{color:var(--attention);font-weight:600}.ok{color:var(--ok)}.reason{padding:12px 15px;border-left:3px solid var(--accent);background:var(--soft);margin:15px 0}.reason b{font-size:12px;color:var(--muted)}.focus-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:12px}.card{display:block;width:100%;min-height:156px;padding:18px}.card b{display:block;font-size:18px;margin:5px 0}.bar{height:5px;background:var(--soft);border-radius:5px;overflow:hidden;margin:12px 0}.bar i{display:block;height:100%;background:var(--ok)}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:10px 0}.row button{flex:1}.graph{overflow:auto}.graph svg{display:block}svg text{fill:currentColor;font-size:12px}svg .small{font-size:10px}.edges path{fill:none;stroke:#8b9aaa;stroke-width:1.4}.node{fill:var(--soft);stroke:#8896a6}.node.done{fill:#dff3e9;stroke:#468467}.node.running,.node.verifying{fill:#e4eefc;stroke:#7299cf}.node.current{stroke:#b36b12;stroke-width:3;fill:#fff1d9}.node.unknown{stroke-dasharray:4 3}g[data-view]{cursor:pointer}a{color:var(--accent);overflow-wrap:anywhere}details{margin:10px 0}summary{cursor:pointer}code{overflow-wrap:anywhere}footer{margin:18px 0}.path{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.path span{border-radius:7px;background:var(--soft);padding:5px 9px}.path .current{border:1px solid var(--attention);color:var(--attention)}[hidden]{display:none!important}@media(prefers-color-scheme:dark){:root{--bg:#151a21;--panel:#202833;--line:#394758;--text:#e0e9f3;--muted:#aebdce;--soft:#293442;--accent:#396eb4;--attention:#e9bc7f;--ok:#91cbb4}.node.done{fill:#203d35}.node.running,.node.verifying{fill:#223b57}.node.current{fill:#46351f;stroke:#e9a950}a{color:#9ac7f9}}@media(max-width:700px){body{padding:12px}.focus-grid{grid-template-columns:1fr}h2{font-size:21px}.panel{padding:15px}}</style></head><body><header><h1>Work Navigator <small>Workspace v0.2</small></h1><div class="ambient ">5件 対応候補 · 3プロジェクト</div></header><nav class="toolbar"><button id="back" aria-label="前の画面">← 戻る</button><button data-view="focus" data-top>Focus</button><button data-view="overview" data-top>全体地図</button><small id="trail">全体 › Focus</small></nav><main tabindex="-1" data-panel="focus" data-crumb="全体 › Focus" ><div class="focus-grid"><div class="panel"><div class="eyebrow">NOW — あなたの次の行動</div><div class="eyebrow">ECプラットフォーム / example/shop#142 · decision</div><h2>注文の認可仕様を確定する</h2><div class="reason"><b>なぜ今？</b><p>APIと画面の実装がこの判断を待っています。</p><b>完了条件</b><p>閲覧範囲と例外条件を決定し、Issueに記録する。</p></div><p class="muted">2件の直接解放候補 · 資料 未準備</p><button type="button" class="primary" data-view="action:example/shop#142:decision">判断・レビュー資料を見る</button><p><small>確認済みの候補です</small></p></div><div class="panel"><div class="eyebrow">WHERE — 現在地</div><h2>ECプラットフォーム</h2><p>注文管理機能をリリース可能にする</p><div class="bar"><i style="width:12.5%"></i></div><small>完了Issue 1 / 8（作業量の進捗率ではない）</small><div class="path"><span>基盤設計</span> → <span class="current">認可仕様</span> → <span>注文API</span><span>注文画面</span></div><p><button type="button" class="" data-view="project:shop">このプロジェクトの地図を見る</button></p><small>他プロジェクトの詳細は非表示。全体からいつでも確認できます。</small></div></div><div class="panel"><div class="eyebrow">NEXT — 暫定候補</div><details><summary>次の候補 2件を表示</summary><div class="row"><button type="button" class="" data-view="action:example/shop#143:review">在庫同期のPRをレビューする</button><small>ECプラットフォーム</small></div><div class="row"><button type="button" class="" data-view="action:example/shop#148:planning">通知機能の受け入れ条件を定義する</button><small>ECプラットフォーム</small></div></details></div></main><main tabindex="-1" data-panel="overview" data-crumb="全体 › プロジェクト" hidden><div class="panel"><div class="eyebrow">WORKSPACE — 全体像</div><h2>開発ワークスペース（サンプル）</h2><p class="muted">3 プロジェクト · 5件の確認済み人間向け候補 · 3件 AI実行・検証中</p><div class="cards"><button class="card" data-view="project:shop"><small>確認済み · 優先度 3</small><b>ECプラットフォーム</b><span>注文管理機能をリリース可能にする</span><div class="bar"><i style="width:12.5%"></i></div><small>完了Issue 1 / 8（作業量の進捗率ではない）</small><p class="attention">3件 対応候補 · 1件 AI実行・検証中 · 現在地</p></button><button class="card" data-view="project:internal"><small>確認済み · 優先度 2</small><b>社内業務ツール</b><span>月次集計の自動化</span><div class="bar"><i style="width:25%"></i></div><small>完了Issue 1 / 4（作業量の進捗率ではない）</small><p class="attention">1件 対応候補 · 1件 AI実行・検証中</p></button><button class="card" data-view="project:platform"><small>確認済み · 優先度 2</small><b>共通基盤</b><span>共通APIとログ基盤の整備</span><div class="bar"><i style="width:33.333333333333336%"></i></div><small>完了Issue 1 / 3（作業量の進捗率ではない）</small><p class="attention">1件 対応候補 · 1件 AI実行・検証中</p></button></div></div><div class="panel"><h3>プロジェクト間の確認済み依存関係</h3><div class="row"><button type="button" class="" data-view="issue:example/platform#23">共通基盤 / 共通APIの契約確定</button><span>→</span><button type="button" class="" data-view="issue:example/internal#13">社内業務ツール / 統合検証</button></div></div></main><main tabindex="-1" data-panel="project:shop" data-crumb="全体 › ECプラットフォーム" hidden><div class="panel"><div class="eyebrow">PROJECT — example/shop</div><h2>ECプラットフォーム</h2><p>注文管理機能をリリース可能にする</p><div class="bar"><i style="width:12.5%"></i></div><small>完了Issue 1 / 8（作業量の進捗率ではない）</small><p class="muted">complete · 取得 2026-12-05T04:49:00Z · 1件 AI実行・検証中</p><h3>Work Map</h3><div class="graph"><svg width="880" height="321" viewBox="0 0 880 321" role="img" aria-label="先行依存関係グラフ"><defs><marker id="arrow0" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#8b9aaa"/></marker></defs><g class="edges"><path d="M200 46 C220 46 220 46 237 46" marker-end="url(#arrow0)"/><path d="M420 46 C440 46 440 46 457 46" marker-end="url(#arrow0)"/><path d="M420 46 C440 46 440 124 457 124" marker-end="url(#arrow0)"/><path d="M640 46 C660 46 660 46 677 46" marker-end="url(#arrow0)"/><path d="M640 124 C660 124 660 46 677 46" marker-end="url(#arrow0)"/><path d="M420 124 C440 124 660 46 677 46" marker-end="url(#arrow0)"/><path d="M200 46 C220 46 220 124 237 124" marker-end="url(#arrow0)"/><path d="M200 46 C220 46 220 202 237 202" marker-end="url(#arrow0)"/><path d="M200 46 C220 46 220 280 237 280" marker-end="url(#arrow0)"/></g><g tabindex="0" role="button" data-view="issue:example/shop#10" aria-label="基盤設計"><title>基盤設計</title><rect x="20" y="22" width="180" height="50" rx="9" class="node done "/><text x="30" y="41">基盤設計</text><text class="small" x="30" y="58">完了</text></g><g tabindex="0" role="button" data-view="issue:example/shop#142" aria-label="認可仕様"><title>認可仕様</title><rect x="240" y="22" width="180" height="50" rx="9" class="node human_wait current"/><text x="250" y="41">認可仕様</text><text class="small" x="250" y="58">▶ 現在地 · 人間待ち</text></g><g tabindex="0" role="button" data-view="issue:example/shop#144" aria-label="注文API"><title>注文API</title><rect x="460" y="22" width="180" height="50" rx="9" class="node blocked "/><text x="470" y="41">注文API</text><text class="small" x="470" y="58">依存待ち</text></g><g tabindex="0" role="button" data-view="issue:example/shop#145" aria-label="注文画面"><title>注文画面</title><rect x="460" y="100" width="180" height="50" rx="9" class="node blocked "/><text x="470" y="119">注文画面</text><text class="small" x="470" y="136">依存待ち</text></g><g tabindex="0" role="button" data-view="issue:example/shop#146" aria-label="統合E2E"><title>統合E2E</title><rect x="680" y="22" width="180" height="50" rx="9" class="node blocked "/><text x="690" y="41">統合E2E</text><text class="small" x="690" y="58">依存待ち</text></g><g tabindex="0" role="button" data-view="issue:example/shop#143" aria-label="在庫同期"><title>在庫同期</title><rect x="240" y="100" width="180" height="50" rx="9" class="node human_wait "/><text x="250" y="119">在庫同期</text><text class="small" x="250" y="136">人間待ち</text></g><g tabindex="0" role="button" data-view="issue:example/shop#147" aria-label="通知処理"><title>通知処理</title><rect x="240" y="178" width="180" height="50" rx="9" class="node running "/><text x="250" y="197">通知処理</text><text class="small" x="250" y="214">AI実行中</text></g><g tabindex="0" role="button" data-view="issue:example/shop#148" aria-label="通知の受入条件"><title>通知の受入条件</title><rect x="240" y="256" width="180" height="50" rx="9" class="node ready "/><text x="250" y="275">通知の受入条件</text><text class="small" x="250" y="292">着手候補</text></g></svg></div><small>ノードを選択してタスク詳細へ。線は確認済みの先行関係。</small></div><div class="panel"><h3>残タスク</h3><div class="row"><button type="button" class="" data-view="issue:example/shop#142">認可仕様</button><small>人間待ち</small></div><div class="row"><button type="button" class="" data-view="issue:example/shop#144">注文API</button><small>依存待ち</small></div><div class="row"><button type="button" class="" data-view="issue:example/shop#145">注文画面</button><small>依存待ち</small></div><div class="row"><button type="button" class="" data-view="issue:example/shop#146">統合E2E</button><small>依存待ち</small></div><div class="row"><button type="button" class="" data-view="issue:example/shop#143">在庫同期</button><small>人間待ち</small></div><div class="row"><button type="button" class="" data-view="issue:example/shop#147">通知処理</button><small>AI実行中</small></div><div class="row"><button type="button" class="" data-view="issue:example/shop#148">通知の受入条件</button><small>着手候補</small></div><h3>人間向け候補</h3><div class="row"><button type="button" class="" data-view="action:example/shop#142:decision">注文の認可仕様を確定する</button></div><div class="row"><button type="button" class="" data-view="action:example/shop#143:review">在庫同期のPRをレビューする</button></div><div class="row"><button type="button" class="" data-view="action:example/shop#148:planning">通知機能の受け入れ条件を定義する</button></div></div></main><main tabindex="-1" data-panel="project:internal" data-crumb="全体 › 社内業務ツール" hidden><div class="panel"><div class="eyebrow">PROJECT — example/internal</div><h2>社内業務ツール</h2><p>月次集計の自動化</p><div class="bar"><i style="width:25%"></i></div><small>完了Issue 1 / 4（作業量の進捗率ではない）</small><p class="muted">complete · 取得 2026-12-05T04:49:00Z · 1件 AI実行・検証中</p><h3>Work Map</h3><div class="graph"><svg width="660" height="165" viewBox="0 0 660 165" role="img" aria-label="先行依存関係グラフ"><defs><marker id="arrow1" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#8b9aaa"/></marker></defs><g class="edges"><path d="M200 46 C220 46 220 46 237 46" marker-end="url(#arrow1)"/><path d="M200 46 C220 46 220 124 237 124" marker-end="url(#arrow1)"/><path d="M420 46 C440 46 440 46 457 46" marker-end="url(#arrow1)"/><path d="M420 124 C440 124 440 46 457 46" marker-end="url(#arrow1)"/></g><g tabindex="0" role="button" data-view="issue:example/internal#10" aria-label="要件整理"><title>要件整理</title><rect x="20" y="22" width="180" height="50" rx="9" class="node done "/><text x="30" y="41">要件整理</text><text class="small" x="30" y="58">完了</text></g><g tabindex="0" role="button" data-view="issue:example/internal#11" aria-label="集計バッチ"><title>集計バッチ</title><rect x="240" y="22" width="180" height="50" rx="9" class="node running "/><text x="250" y="41">集計バッチ</text><text class="small" x="250" y="58">AI実行中</text></g><g tabindex="0" role="button" data-view="issue:example/internal#12" aria-label="管理画面レビュー"><title>管理画面レビュー</title><rect x="240" y="100" width="180" height="50" rx="9" class="node human_wait "/><text x="250" y="119">管理画面レビュー</text><text class="small" x="250" y="136">人間待ち</text></g><g tabindex="0" role="button" data-view="issue:example/internal#13" aria-label="統合検証"><title>統合検証</title><rect x="460" y="22" width="180" height="50" rx="9" class="node blocked "/><text x="470" y="41">統合検証</text><text class="small" x="470" y="58">依存待ち</text></g></svg></div><small>ノードを選択してタスク詳細へ。線は確認済みの先行関係。</small><div class="row"><button type="button" class="" data-view="issue:example/platform#23">共通基盤 / 共通APIの契約確定</button> → <button type="button" class="" data-view="issue:example/internal#13">統合検証</button></div></div><div class="panel"><h3>残タスク</h3><div class="row"><button type="button" class="" data-view="issue:example/internal#11">集計バッチ</button><small>AI実行中</small></div><div class="row"><button type="button" class="" data-view="issue:example/internal#12">管理画面レビュー</button><small>人間待ち</small></div><div class="row"><button type="button" class="" data-view="issue:example/internal#13">統合検証</button><small>依存待ち</small></div><h3>人間向け候補</h3><div class="row"><button type="button" class="" data-view="action:example/internal#12:review">管理画面の動作をレビューする</button></div></div></main><main tabindex="-1" data-panel="project:platform" data-crumb="全体 › 共通基盤" hidden><div class="panel"><div class="eyebrow">PROJECT — example/platform</div><h2>共通基盤</h2><p>共通APIとログ基盤の整備</p><div class="bar"><i style="width:33.333333333333336%"></i></div><small>完了Issue 1 / 3（作業量の進捗率ではない）</small><p class="muted">complete · 取得 2026-12-05T04:49:00Z · 1件 AI実行・検証中</p><h3>Work Map</h3><div class="graph"><svg width="440" height="165" viewBox="0 0 440 165" role="img" aria-label="先行依存関係グラフ"><defs><marker id="arrow2" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#8b9aaa"/></marker></defs><g class="edges"><path d="M200 46 C220 46 220 46 237 46" marker-end="url(#arrow2)"/><path d="M200 46 C220 46 220 124 237 124" marker-end="url(#arrow2)"/></g><g tabindex="0" role="button" data-view="issue:example/platform#21" aria-label="共通認証設計"><title>共通認証設計</title><rect x="20" y="22" width="180" height="50" rx="9" class="node done "/><text x="30" y="41">共通認証設計</text><text class="small" x="30" y="58">完了</text></g><g tabindex="0" role="button" data-view="issue:example/platform#22" aria-label="ログ基盤"><title>ログ基盤</title><rect x="240" y="22" width="180" height="50" rx="9" class="node verifying "/><text x="250" y="41">ログ基盤</text><text class="small" x="250" y="58">検証中</text></g><g tabindex="0" role="button" data-view="issue:example/platform#23" aria-label="共通APIの契約確定"><title>共通APIの契約確定</title><rect x="240" y="100" width="180" height="50" rx="9" class="node human_wait "/><text x="250" y="119">共通APIの契約確定</text><text class="small" x="250" y="136">人間待ち</text></g></svg></div><small>ノードを選択してタスク詳細へ。線は確認済みの先行関係。</small></div><div class="panel"><h3>残タスク</h3><div class="row"><button type="button" class="" data-view="issue:example/platform#22">ログ基盤</button><small>検証中</small></div><div class="row"><button type="button" class="" data-view="issue:example/platform#23">共通APIの契約確定</button><small>人間待ち</small></div><h3>人間向け候補</h3><div class="row"><button type="button" class="" data-view="action:example/platform#23:decision">共通APIの契約を確定する</button></div></div></main><main tabindex="-1" data-panel="issue:example/shop#10" data-crumb="全体 › ECプラットフォーム › 基盤設計" hidden><div class="panel"><div class="eyebrow">TASK — example/shop#10</div><h2>基盤設計</h2><p>完了 · <a href="https://github.com/example/shop/issues/10" target="_blank" rel="noopener noreferrer">GitHub Issue ↗</a></p><h3>先行条件</h3><p class="muted">登録済み先行条件なし</p><p class="muted">依存情報：known</p><h3>後続タスク</h3><div class="row"><button type="button" class="" data-view="issue:example/shop#142">ECプラットフォーム / 認可仕様</button></div><div class="row"><button type="button" class="" data-view="issue:example/shop#143">ECプラットフォーム / 在庫同期</button></div><div class="row"><button type="button" class="" data-view="issue:example/shop#147">ECプラットフォーム / 通知処理</button></div><div class="row"><button type="button" class="" data-view="issue:example/shop#148">ECプラットフォーム / 通知の受入条件</button></div><h3>関連アクション</h3><p class="muted">関連アクションなし／未確認</p></div></main><main tabindex="-1" data-panel="issue:example/shop#142" data-crumb="全体 › ECプラットフォーム › 認可仕様" hidden><div class="panel"><div class="eyebrow">TASK — example/shop#142</div><h2>認可仕様</h2><p>人間待ち · <a href="https://github.com/example/shop/issues/142" target="_blank" rel="noopener noreferrer">GitHub Issue ↗</a></p><h3>先行条件</h3><div class="row"><button type="button" class="" data-view="issue:example/shop#10">基盤設計</button><small>完了</small></div><p class="muted">依存情報：known</p><h3>後続タスク</h3><div class="row"><button type="button" class="" data-view="issue:example/shop#144">ECプラットフォーム / 注文API</button></div><div class="row"><button type="button" class="" data-view="issue:example/shop#145">ECプラットフォーム / 注文画面</button></div><h3>関連アクション</h3><div class="row"><button type="button" class="" data-view="action:example/shop#142:decision">注文の認可仕様を確定する</button><small>human / ready</small></div></div></main><main tabindex="-1" data-panel="issue:example/shop#144" data-crumb="全体 › ECプラットフォーム › 注文API" hidden><div class="panel"><div class="eyebrow">TASK — example/shop#144</div><h2>注文API</h2><p>依存待ち · <a href="https://github.com/example/shop/issues/144" target="_blank" rel="noopener noreferrer">GitHub Issue ↗</a></p><h3>先行条件</h3><div class="row"><button type="button" class="" data-view="issue:example/shop#142">認可仕様</button><small>人間待ち</small></div><p class="muted">依存情報：known</p><h3>後続タスク</h3><div class="row"><button type="button" class="" data-view="issue:example/shop#146">ECプラットフォーム / 統合E2E</button></div><h3>関連アクション</h3><p class="muted">関連アクションなし／未確認</p></div></main><main tabindex="-1" data-panel="issue:example/shop#145" data-crumb="全体 › ECプラットフォーム › 注文画面" hidden><div class="panel"><div class="eyebrow">TASK — example/shop#145</div><h2>注文画面</h2><p>依存待ち · <a href="https://github.com/example/shop/issues/145" target="_blank" rel="noopener noreferrer">GitHub Issue ↗</a></p><h3>先行条件</h3><div class="row"><button type="button" class="" data-view="issue:example/shop#142">認可仕様</button><small>人間待ち</small></div><p class="muted">依存情報：known</p><h3>後続タスク</h3><div class="row"><button type="button" class="" data-view="issue:example/shop#146">ECプラットフォーム / 統合E2E</button></div><h3>関連アクション</h3><p class="muted">関連アクションなし／未確認</p></div></main><main tabindex="-1" data-panel="issue:example/shop#146" data-crumb="全体 › ECプラットフォーム › 統合E2E" hidden><div class="panel"><div class="eyebrow">TASK — example/shop#146</div><h2>統合E2E</h2><p>依存待ち · <a href="https://github.com/example/shop/issues/146" target="_blank" rel="noopener noreferrer">GitHub Issue ↗</a></p><h3>先行条件</h3><div class="row"><button type="button" class="" data-view="issue:example/shop#144">注文API</button><small>依存待ち</small></div><div class="row"><button type="button" class="" data-view="issue:example/shop#145">注文画面</button><small>依存待ち</small></div><div class="row"><button type="button" class="" data-view="issue:example/shop#143">在庫同期</button><small>人間待ち</small></div><p class="muted">依存情報：known</p><h3>後続タスク</h3><p class="muted">登録済み後続なし</p><h3>関連アクション</h3><p class="muted">関連アクションなし／未確認</p></div></main><main tabindex="-1" data-panel="issue:example/shop#143" data-crumb="全体 › ECプラットフォーム › 在庫同期" hidden><div class="panel"><div class="eyebrow">TASK — example/shop#143</div><h2>在庫同期</h2><p>人間待ち · <a href="https://github.com/example/shop/issues/143" target="_blank" rel="noopener noreferrer">GitHub Issue ↗</a></p><h3>先行条件</h3><div class="row"><button type="button" class="" data-view="issue:example/shop#10">基盤設計</button><small>完了</small></div><p class="muted">依存情報：known</p><h3>後続タスク</h3><div class="row"><button type="button" class="" data-view="issue:example/shop#146">ECプラットフォーム / 統合E2E</button></div><h3>関連アクション</h3><div class="row"><button type="button" class="" data-view="action:example/shop#143:review">在庫同期のPRをレビューする</button><small>human / ready</small></div></div></main><main tabindex="-1" data-panel="issue:example/shop#147" data-crumb="全体 › ECプラットフォーム › 通知処理" hidden><div class="panel"><div class="eyebrow">TASK — example/shop#147</div><h2>通知処理</h2><p>AI実行中 · <a href="https://github.com/example/shop/issues/147" target="_blank" rel="noopener noreferrer">GitHub Issue ↗</a></p><h3>先行条件</h3><div class="row"><button type="button" class="" data-view="issue:example/shop#10">基盤設計</button><small>完了</small></div><p class="muted">依存情報：known</p><h3>後続タスク</h3><p class="muted">登録済み後続なし</p><h3>関連アクション</h3><p class="muted">関連アクションなし／未確認</p></div></main><main tabindex="-1" data-panel="issue:example/shop#148" data-crumb="全体 › ECプラットフォーム › 通知の受入条件" hidden><div class="panel"><div class="eyebrow">TASK — example/shop#148</div><h2>通知の受入条件</h2><p>着手候補 · <a href="https://github.com/example/shop/issues/148" target="_blank" rel="noopener noreferrer">GitHub Issue ↗</a></p><h3>先行条件</h3><div class="row"><button type="button" class="" data-view="issue:example/shop#10">基盤設計</button><small>完了</small></div><p class="muted">依存情報：known</p><h3>後続タスク</h3><p class="muted">登録済み後続なし</p><h3>関連アクション</h3><div class="row"><button type="button" class="" data-view="action:example/shop#148:planning">通知機能の受け入れ条件を定義する</button><small>human / ready</small></div></div></main><main tabindex="-1" data-panel="issue:example/internal#10" data-crumb="全体 › 社内業務ツール › 要件整理" hidden><div class="panel"><div class="eyebrow">TASK — example/internal#10</div><h2>要件整理</h2><p>完了 · <a href="https://github.com/example/internal/issues/10" target="_blank" rel="noopener noreferrer">GitHub Issue ↗</a></p><h3>先行条件</h3><p class="muted">登録済み先行条件なし</p><p class="muted">依存情報：known</p><h3>後続タスク</h3><div class="row"><button type="button" class="" data-view="issue:example/internal#11">社内業務ツール / 集計バッチ</button></div><div class="row"><button type="button" class="" data-view="issue:example/internal#12">社内業務ツール / 管理画面レビュー</button></div><h3>関連アクション</h3><p class="muted">関連アクションなし／未確認</p></div></main><main tabindex="-1" data-panel="issue:example/internal#11" data-crumb="全体 › 社内業務ツール › 集計バッチ" hidden><div class="panel"><div class="eyebrow">TASK — example/internal#11</div><h2>集計バッチ</h2><p>AI実行中 · <a href="https://github.com/example/internal/issues/11" target="_blank" rel="noopener noreferrer">GitHub Issue ↗</a></p><h3>先行条件</h3><div class="row"><button type="button" class="" data-view="issue:example/internal#10">要件整理</button><small>完了</small></div><p class="muted">依存情報：known</p><h3>後続タスク</h3><div class="row"><button type="button" class="" data-view="issue:example/internal#13">社内業務ツール / 統合検証</button></div><h3>関連アクション</h3><p class="muted">関連アクションなし／未確認</p></div></main><main tabindex="-1" data-panel="issue:example/internal#12" data-crumb="全体 › 社内業務ツール › 管理画面レビュー" hidden><div class="panel"><div class="eyebrow">TASK — example/internal#12</div><h2>管理画面レビュー</h2><p>人間待ち · <a href="https://github.com/example/internal/issues/12" target="_blank" rel="noopener noreferrer">GitHub Issue ↗</a></p><h3>先行条件</h3><div class="row"><button type="button" class="" data-view="issue:example/internal#10">要件整理</button><small>完了</small></div><p class="muted">依存情報：known</p><h3>後続タスク</h3><div class="row"><button type="button" class="" data-view="issue:example/internal#13">社内業務ツール / 統合検証</button></div><h3>関連アクション</h3><div class="row"><button type="button" class="" data-view="action:example/internal#12:review">管理画面の動作をレビューする</button><small>human / ready</small></div></div></main><main tabindex="-1" data-panel="issue:example/internal#13" data-crumb="全体 › 社内業務ツール › 統合検証" hidden><div class="panel"><div class="eyebrow">TASK — example/internal#13</div><h2>統合検証</h2><p>依存待ち · <a href="https://github.com/example/internal/issues/13" target="_blank" rel="noopener noreferrer">GitHub Issue ↗</a></p><h3>先行条件</h3><div class="row"><button type="button" class="" data-view="issue:example/internal#11">集計バッチ</button><small>AI実行中</small></div><div class="row"><button type="button" class="" data-view="issue:example/internal#12">管理画面レビュー</button><small>人間待ち</small></div><div class="row"><button type="button" class="" data-view="issue:example/platform#23">共通APIの契約確定</button><small>人間待ち</small></div><p class="muted">依存情報：known</p><h3>後続タスク</h3><p class="muted">登録済み後続なし</p><h3>関連アクション</h3><p class="muted">関連アクションなし／未確認</p></div></main><main tabindex="-1" data-panel="issue:example/platform#21" data-crumb="全体 › 共通基盤 › 共通認証設計" hidden><div class="panel"><div class="eyebrow">TASK — example/platform#21</div><h2>共通認証設計</h2><p>完了 · <a href="https://github.com/example/platform/issues/21" target="_blank" rel="noopener noreferrer">GitHub Issue ↗</a></p><h3>先行条件</h3><p class="muted">登録済み先行条件なし</p><p class="muted">依存情報：known</p><h3>後続タスク</h3><div class="row"><button type="button" class="" data-view="issue:example/platform#22">共通基盤 / ログ基盤</button></div><div class="row"><button type="button" class="" data-view="issue:example/platform#23">共通基盤 / 共通APIの契約確定</button></div><h3>関連アクション</h3><p class="muted">関連アクションなし／未確認</p></div></main><main tabindex="-1" data-panel="issue:example/platform#22" data-crumb="全体 › 共通基盤 › ログ基盤" hidden><div class="panel"><div class="eyebrow">TASK — example/platform#22</div><h2>ログ基盤</h2><p>検証中 · <a href="https://github.com/example/platform/issues/22" target="_blank" rel="noopener noreferrer">GitHub Issue ↗</a></p><h3>先行条件</h3><div class="row"><button type="button" class="" data-view="issue:example/platform#21">共通認証設計</button><small>完了</small></div><p class="muted">依存情報：known</p><h3>後続タスク</h3><p class="muted">登録済み後続なし</p><h3>関連アクション</h3><p class="muted">関連アクションなし／未確認</p></div></main><main tabindex="-1" data-panel="issue:example/platform#23" data-crumb="全体 › 共通基盤 › 共通APIの契約確定" hidden><div class="panel"><div class="eyebrow">TASK — example/platform#23</div><h2>共通APIの契約確定</h2><p>人間待ち · <a href="https://github.com/example/platform/issues/23" target="_blank" rel="noopener noreferrer">GitHub Issue ↗</a></p><h3>先行条件</h3><div class="row"><button type="button" class="" data-view="issue:example/platform#21">共通認証設計</button><small>完了</small></div><p class="muted">依存情報：known</p><h3>後続タスク</h3><div class="row"><button type="button" class="" data-view="issue:example/internal#13">社内業務ツール / 統合検証</button></div><h3>関連アクション</h3><div class="row"><button type="button" class="" data-view="action:example/platform#23:decision">共通APIの契約を確定する</button><small>human / ready</small></div></div></main><main tabindex="-1" data-panel="action:example/shop#142:decision" data-crumb="全体 › ECプラットフォーム › 認可仕様 › 判断資料" hidden><div class="panel"><div class="eyebrow">ECプラットフォーム / example/shop#142 · decision</div><h2>注文の認可仕様を確定する</h2><div class="reason"><b>なぜ今？</b><p>APIと画面の実装がこの判断を待っています。</p><b>完了条件</b><p>閲覧範囲と例外条件を決定し、Issueに記録する。</p></div><p class="muted">2件の直接解放候補 · 資料 未準備</p><h3>根拠・判断資料</h3><p><a href="https://github.com/example/shop/issues/142" target="_blank" rel="noopener noreferrer">https://github.com/example/shop/issues/142 ↗</a></p><p class="muted">判断・完了処理は Work Navigator を起動したチャットで行います。</p><p><button type="button" class="" data-view="issue:example/shop#142">タスクへ戻る</button></p></div></main><main tabindex="-1" data-panel="action:example/shop#143:review" data-crumb="全体 › ECプラットフォーム › 在庫同期 › 判断資料" hidden><div class="panel"><div class="eyebrow">ECプラットフォーム / example/shop#143 · review</div><h2>在庫同期のPRをレビューする</h2><div class="reason"><b>なぜ今？</b><p>サンプルでは必須CI確認済み。</p><b>完了条件</b><p>対象SHAの検証証拠を確認し、承認または差し戻しを記録する。</p></div><p class="muted">0件の直接解放候補 · 資料 未準備</p><h3>根拠・判断資料</h3><p><a href="https://github.com/example/shop/issues/143" target="_blank" rel="noopener noreferrer">https://github.com/example/shop/issues/143 ↗</a></p><p class="muted">判断・完了処理は Work Navigator を起動したチャットで行います。</p><p><button type="button" class="" data-view="issue:example/shop#143">タスクへ戻る</button></p></div></main><main tabindex="-1" data-panel="action:example/shop#148:planning" data-crumb="全体 › ECプラットフォーム › 通知の受入条件 › 判断資料" hidden><div class="panel"><div class="eyebrow">ECプラットフォーム / example/shop#148 · planning</div><h2>通知機能の受け入れ条件を定義する</h2><div class="reason"><b>なぜ今？</b><p>AIに委任可能な条件を明確にする。</p><b>完了条件</b><p>通知条件・失敗時の振る舞いを定義する。</p></div><p class="muted">0件の直接解放候補 · 資料 未準備</p><h3>根拠・判断資料</h3><p><a href="https://github.com/example/shop/issues/148" target="_blank" rel="noopener noreferrer">https://github.com/example/shop/issues/148 ↗</a></p><p class="muted">判断・完了処理は Work Navigator を起動したチャットで行います。</p><p><button type="button" class="" data-view="issue:example/shop#148">タスクへ戻る</button></p></div></main><main tabindex="-1" data-panel="action:example/internal#12:review" data-crumb="全体 › 社内業務ツール › 管理画面レビュー › 判断資料" hidden><div class="panel"><div class="eyebrow">社内業務ツール / example/internal#12 · review</div><h2>管理画面の動作をレビューする</h2><div class="reason"><b>なぜ今？</b><p>サンプルでは必須CIを確認済み。</p><b>完了条件</b><p>操作結果と対象SHAを確認してレビュー結果を記録する。</p></div><p class="muted">0件の直接解放候補 · 資料 未準備</p><h3>根拠・判断資料</h3><p><a href="https://github.com/example/internal/issues/12" target="_blank" rel="noopener noreferrer">https://github.com/example/internal/issues/12 ↗</a></p><p class="muted">判断・完了処理は Work Navigator を起動したチャットで行います。</p><p><button type="button" class="" data-view="issue:example/internal#12">タスクへ戻る</button></p></div></main><main tabindex="-1" data-panel="action:example/platform#23:decision" data-crumb="全体 › 共通基盤 › 共通APIの契約確定 › 判断資料" hidden><div class="panel"><div class="eyebrow">共通基盤 / example/platform#23 · decision</div><h2>共通APIの契約を確定する</h2><div class="reason"><b>なぜ今？</b><p>社内ツールの統合検証にも関係する。</p><b>完了条件</b><p>契約仕様を確定してIssueに記録する。</p></div><p class="muted">0件の直接解放候補 · 資料 未準備</p><h3>根拠・判断資料</h3><p><a href="https://github.com/example/platform/issues/23" target="_blank" rel="noopener noreferrer">https://github.com/example/platform/issues/23 ↗</a></p><p class="muted">判断・完了処理は Work Navigator を起動したチャットで行います。</p><p><button type="button" class="" data-view="issue:example/platform#23">タスクへ戻る</button></p></div></main><footer class="muted">読み取り専用スナップショット · 取得 2026-12-05T04:49:00Z · 常時監視なし</footer><script>(()=>{const panels=[...document.querySelectorAll('[data-panel]')], trail=document.getElementById('trail'),nav=[...document.querySelectorAll('[data-top]')];let stack=[];const initial='focus';function show(id,push=true){const el=panels.find(p=>p.dataset.panel===id);if(!el)return;if(push&&stack.at(-1)!==id)stack.push(id);panels.forEach(p=>p.hidden=p!==el);trail.textContent=el.dataset.crumb;nav.forEach(b=>b.setAttribute('aria-current',b.dataset.view===id?'page':'false'));document.getElementById('back').disabled=stack.length<2;window.scrollTo(0,0);el.focus({preventScroll:true});}document.addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b)show(b.dataset.view);});document.addEventListener('keydown',e=>{const b=e.target.closest('g[data-view]');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();show(b.dataset.view);}});document.getElementById('back').addEventListener('click',()=>{if(stack.length>1){stack.pop();show(stack.at(-1),false);}});show(initial);})();</script></body></html>
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kTYqoDnIxYgklvzkC58baFxe2/dCt2fpL0QfGL/x47Y='; style-src 'unsafe-inline'; frame-src about:; base-uri 'none'; form-action 'none'">
+<title>開発ワークスペース（サンプル） · Work Navigator</title><style>:root {
+  color-scheme: light;
+  --bg: #f6f7f4;
+  --paper: #fff;
+  --ink: #182e35;
+  --muted: #466067;
+  --line: #ccd9d6;
+  --teal: #146757;
+  --mint: #e2f2ea;
+  --warn: #87501b;
+  --amber: #fbefdf;
+  --map: #eaf0ed;
+  font: 14px/1.55 "Hiragino Sans", "Yu Gothic", Meiryo, system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: 19px; font-weight: 720; letter-spacing: -.03em; }
+h2 { font-size: 24px; line-height: 1.38; letter-spacing: -.025em; overflow-wrap: anywhere; }
+h3 { font-size: 13px; }
+p, li { overflow-wrap: anywhere; }
+small { color: var(--muted); font-size: 12px; }
+a { color: var(--teal); overflow-wrap: anywhere; }
+button { border: 1px solid var(--line); background: var(--paper); color: var(--ink); border-radius: 7px; font: inherit; padding: 7px 11px; cursor: pointer; }
+button:hover { background: var(--mint); }
+button[aria-pressed="true"], .primary { background: var(--teal); color: white; border-color: var(--teal); }
+button:disabled { opacity: .55; cursor: default; }
+button:focus-visible, a:focus-visible, summary:focus-visible, #map:focus-visible, .node:focus-visible { outline: 3px solid #176ed2; outline-offset: 2px; }
+summary { cursor: pointer; }
+[hidden] { display: none !important; }
+.header {
+  background: var(--paper); border-bottom: 1px solid var(--line); padding: 13px 24px;
+  position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 70px;
+}
+.brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+.brand-mark { flex: none; width: 34px; height: 34px; border: 1px solid #abc6bd; border-radius: 50%; position: relative; background: var(--mint); }
+.brand-mark::after { content: ""; position: absolute; inset: 7px 11px; background: var(--teal); transform: rotate(34deg); clip-path: polygon(50% 0, 100% 100%, 50% 75%, 0 100%); }
+.brand p { color: var(--muted); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.header-actions { display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
+.status { color: var(--muted); font-size: 12px; text-align: right; }
+.status strong { color: var(--ink); font-weight: 660; }
+.status .warning { color: var(--warn); }
+.settings { position: relative; flex: none; }
+.settings summary {
+  display: grid; place-items: center; width: 38px; height: 38px; list-style: none;
+  border: 1px solid var(--line); border-radius: 7px; font-size: 22px; line-height: 1;
+}
+.settings summary::-webkit-details-marker { display: none; }
+.settings summary:hover, .settings[open] summary { background: var(--mint); }
+.settings-panel {
+  position: absolute; top: calc(100% + 7px); right: 0; width: min(320px, calc(100vw - 24px));
+  max-height: calc(100dvh - 82px); overflow-y: auto; box-shadow: 0 6px 24px #18322f1c;
+}
+.settings-panel h2 { font-size: 15px; }
+.settings-panel label { display: block; }
+.shell { display: grid; grid-template-columns: minmax(295px, 350px) minmax(0, 1fr); min-height: 0; }
+.work { padding: 22px; min-width: 0; background: var(--bg); border-right: 1px solid var(--line); }
+.stack { display: grid; align-content: start; gap: 13px; }
+.stack > * { min-width: 0; }
+.kicker { display: flex; justify-content: space-between; align-items: center; gap: 8px; color: var(--teal); font-size: 12px; font-weight: 750; letter-spacing: .09em; }
+.card { background: var(--paper); border: 1px solid var(--line); border-radius: 11px; padding: 16px; }
+.card > * + * { margin-top: 10px; }
+.tag { font-size: 12px; letter-spacing: 0; background: var(--mint); color: var(--teal); border-radius: 15px; padding: 3px 8px; }
+.tag.warning { background: var(--amber); color: var(--warn); }
+.whydone { padding: 10px 0 10px 12px; border-left: 2px solid #9ec3b6; }
+.whydone p + h3 { margin-top: 10px; }
+.sub { color: var(--muted); }
+.notice { color: #66421e; background: var(--amber); border-color: #e8cfb3; }
+.notice p + p { margin-top: 5px; }
+.row { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.list { display: grid; gap: 6px; margin-top: 8px; }
+.list button { text-align: left; }
+.workspace { min-width: 0; min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); }
+.bar { padding: 11px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px 14px; flex-wrap: wrap; border-bottom: 1px solid var(--line); background: var(--paper); }
+.controls, .crumbs { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.crumbs { color: var(--muted); font-size: 12px; }
+.crumbs button { color: var(--teal); border-color: transparent; background: transparent; padding: 4px; max-width: 17em; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.crumbs button:hover { background: var(--mint); }
+.map-frame { position: relative; min-height: 0; }
+#map { display: block; width: 100%; height: 100%; touch-action: none; user-select: none; cursor: grab; background-color: var(--map); background-image: radial-gradient(#a7bcb3 1px, transparent 1px); background-size: 22px 22px; }
+#map.dragging { cursor: grabbing; }
+#map.editing .node.project { cursor: move; }
+#map.editing .node:not(.project) { pointer-events: none; }
+.node { cursor: pointer; }
+.node rect, .node circle { fill: var(--paper); stroke: #7e9e95; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.node.project rect { fill: #dbe8e2; fill-opacity: .90; stroke: #75958b; }
+.node.milestone rect { fill: #e8f0eb; stroke: #89a69b; stroke-dasharray: 4 3; }
+.node.done rect { fill: #e6efe9; }
+.node.running rect, .node.verifying rect { fill: #e8f2ff; stroke: #658eb1; }
+.node.human_wait rect { fill: #fbf1e3; stroke: #a46b36; }
+.node.unknown rect { stroke-dasharray: 4 3; }
+.node.recommended rect, .node.recommended circle { stroke: #a76c2c; stroke-width: 2; }
+.node.active rect, .node.active circle { stroke: #195d4c; stroke-width: 3; }
+.node.selected rect, .node.selected circle { stroke: #1765ba; stroke-width: 2.5; }
+.node.artifact circle { fill: #daf0e8; }
+.node.completed rect { stroke: #1c7055; stroke-width: 3; }
+.node.unlocked rect { stroke: #2972a1; stroke-width: 2.5; }
+.node text, .edge-label { fill: var(--ink); pointer-events: none; }
+.node .secondary { fill: var(--muted); }
+.edge { fill: none; stroke: #68837c; stroke-width: 1.4; opacity: .85; }
+.edge.cross { stroke: #315c75; stroke-width: 1.9; }
+.edge.inferred { stroke-dasharray: 4 5; }
+.edge.cycle { stroke: #a36a38; }
+.edge.focused { stroke: #166858; stroke-width: 2.3; }
+.edge-label { paint-order: stroke; stroke: var(--map); stroke-width: 4px; stroke-linejoin: round; }
+.mini { position: absolute; bottom: 14px; right: 14px; background: var(--paper); border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px; color: var(--muted); }
+.mini summary { font-size: 12px; }
+#mini-map { display: block; width: 152px; height: 94px; cursor: crosshair; }
+.scale { position: absolute; bottom: 14px; left: 14px; padding: 4px 9px; border: 1px solid var(--line); border-radius: 5px; background: var(--paper); color: var(--muted); font: 12px system-ui; pointer-events: none; }
+.inspector { position: absolute; z-index: 1; top: 12px; right: 14px; width: min(365px, calc(100% - 28px)); max-height: calc(100% - 82px); overflow: auto; box-shadow: 0 6px 24px #18322f1c; }
+.inspector header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.inspector h2 { font-size: 19px; }
+.inspector iframe { display: block; width: 100%; min-height: 230px; border: 1px solid var(--line); border-radius: 6px; }
+.inspector hr { border: 0; border-bottom: 1px solid var(--line); }
+.directory {
+  position: absolute; z-index: 2; top: 12px; left: 14px; width: min(375px, calc(100% - 28px));
+  max-height: calc(100% - 24px); overflow: auto; overscroll-behavior: contain; box-shadow: 0 6px 24px #18322f1c;
+}
+#directory-toggle[aria-expanded="true"] { background: var(--mint); border-color: var(--teal); }
+.layout-status {
+  position: absolute; bottom: 44px; left: 14px; max-width: calc(100% - 28px); padding: 4px 9px;
+  border: 1px solid var(--line); border-radius: 5px; background: var(--paper); pointer-events: none;
+}
+.layout-status:empty { display: none; }
+.directory ul { padding-inline-start: 22px; margin: 6px 0; }
+.directory li { margin: 4px 0; }
+@media (min-width: 761px) {
+  body { height: 100vh; height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr); overflow: hidden; }
+  .work { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+}
+@media (max-width: 760px) {
+  .header { padding: 9px 12px; gap: 8px; }
+  .header-actions { gap: 7px; }
+  .shell { grid-template-columns: minmax(0, 1fr); }
+  .work { padding: 12px; border-right: 0; border-bottom: 1px solid var(--line); }
+  .card { padding: 12px; }
+  .work h2 { font-size: 19px; }
+  .map-frame { height: 65dvh; min-height: 380px; }
+  .bar { padding: 8px; }
+  .controls button { padding: 6px 8px; }
+}
+</style>
+</head><body>
+<header class="header">
+  <div class="brand"><span class="brand-mark" aria-hidden="true"></span><div><h1>Work Navigator</h1><p>開発ワークスペース（サンプル）</p></div></div>
+  <div class="header-actions">
+    <div class="status" id="status" role="status">取得 2026-12-05T04:49:00Z</div>
+    <details class="settings" id="display-settings" >
+      <summary id="settings-toggle" aria-label="表示設定" title="表示設定"><span aria-hidden="true">⚙︎</span></summary>
+      <div class="card settings-panel">
+        <h2>表示設定</h2>
+        <label><input id="auto-next" type="checkbox" checked> 完了後に次の候補へ移動</label>
+        <div class="row"><button id="edit" aria-pressed="false">配置を編集</button><button id="export">表示状態を保存</button></div>
+      </div>
+    </details>
+  </div>
+</header>
+<main class="shell">
+  <aside class="work stack" aria-label="現在の仕事">
+    <section class="card" id="now"><div class="kicker">NOW</div><h2>状態を再取得してください</h2></section>
+    <section class="card" id="where"></section>
+    <details class="card" id="next"><summary>NEXT</summary></details>
+    <section class="card notice" id="transition" aria-live="polite" hidden></section>
+    <details class="card notice" id="alerts" hidden><summary>確認事項</summary></details>
+    <p><small>読み取り専用 · 取得時点の状態</small></p>
+  </aside>
+  <section class="workspace" aria-label="作業地図">
+    <div class="bar">
+      <nav class="controls" aria-label="地図操作">
+        <button id="overview">全体地図</button><button id="focus" class="primary">現在地</button>
+        <button id="back" aria-label="戻る" disabled>←</button>
+        <button id="zoom-in" aria-label="拡大">＋</button><button id="zoom-out" aria-label="縮小">−</button>
+        <button id="directory-toggle" type="button" aria-expanded="false" aria-controls="directory">プロジェクトとタスクの一覧</button>
+      </nav>
+      <nav class="crumbs" id="crumbs" aria-label="パンくず"></nav>
+    </div>
+    <div class="map-frame">
+      <svg id="map" tabindex="0" aria-label="作業地図。矢印キーで移動、プラスとマイナスでズーム">
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#486b64"/></marker>
+          <marker id="inferred-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#486b64"/></marker>
+        </defs>
+        <g id="regions"></g><g id="edges" aria-hidden="true"></g><g id="nodes"></g>
+      </svg>
+      <output id="scale" class="scale" aria-label="地図の倍率"></output>
+      <small id="layout-status" class="layout-status" role="status"></small>
+      <section class="card directory" id="directory" aria-labelledby="directory-toggle" hidden><div id="directory-body"></div></section>
+      <details class="mini" open><summary>ミニマップ</summary><svg id="mini-map" aria-label="ワークスペース内の現在の表示範囲" role="img"></svg></details>
+      <section class="card inspector" id="inspector" aria-label="地図の詳細" hidden>
+        <header><small>選択中の詳細</small><div class="row"><button id="fit-selection" type="button">対象へ移動</button><button id="close-inspector" type="button" aria-label="詳細を閉じる">閉じる</button></div></header>
+        <div class="stack" id="inspector-body"></div>
+      </section>
+    </div>
+  </section>
+</main>
+<noscript><p>地図を操作するには JavaScript に対応したローカルブラウザで開いてください。</p></noscript>
+<script>"use strict";
+function fitBounds(bounds, viewport, padding = 52, maxZoom = 8) {
+  return {
+    x: bounds.x + bounds.width / 2,
+    y: bounds.y + bounds.height / 2,
+    zoom: Math.min(maxZoom, Math.max(1, viewport.width - padding * 2) / bounds.width,
+      Math.max(1, viewport.height - padding * 2) / bounds.height),
+  };
+}
+function intersects(a, b, gap = 0) {
+  return a.x < b.x + b.width + gap && b.x < a.x + a.width + gap
+    && a.y < b.y + b.height + gap && b.y < a.y + a.height + gap;
+}
+function levelOfDetail(width, previous = 0) {
+  const thresholds = [48, 120, 280, 480];
+  let level = previous;
+  while (level < thresholds.length && width >= thresholds[level]) level++;
+  while (level > 0 && width < thresholds[level - 1] * 0.9) level--;
+  return level;
+}
+function screenToWorld(camera, viewport, point) {
+  return {
+    x: camera.x + (point.x - viewport.width / 2) / camera.zoom,
+    y: camera.y + (point.y - viewport.height / 2) / camera.zoom,
+  };
+}
+function unionBounds(bounds) {
+  if (!bounds.length) return { x: 0, y: 0, width: 600, height: 400 };
+  const left = Math.min(...bounds.map(rect => rect.x));
+  const top = Math.min(...bounds.map(rect => rect.y));
+  return {
+    x: left,
+    y: top,
+    width: Math.max(...bounds.map(rect => rect.x + rect.width)) - left,
+    height: Math.max(...bounds.map(rect => rect.y + rect.height)) - top,
+  };
+}
+function worldToScreen(camera, viewport, point) {
+  return {
+    x: (point.x - camera.x) * camera.zoom + viewport.width / 2,
+    y: (point.y - camera.y) * camera.zoom + viewport.height / 2,
+  };
+}
+function zoomAt(camera, viewport, point, requestedZoom) {
+  const zoom = Number.isFinite(requestedZoom) ? Math.max(Math.min(0.05, camera.zoom), Math.min(8, requestedZoom)) : camera.zoom;
+  const world = screenToWorld(camera, viewport, point);
+  return {
+    x: world.x - (point.x - viewport.width / 2) / zoom,
+    y: world.y - (point.y - viewport.height / 2) / zoom,
+    zoom,
+  };
+}
+(function spatialApp(data, geometry, createMapView, artifactDocument) {
+  const { model, options } = data;
+  const { fitBounds, zoomAt, screenToWorld, unionBounds, intersects } = geometry;
+  const byId = id => document.getElementById(id);
+  const map = byId('map');
+  const inspector = byId('inspector');
+  const mini = byId('mini-map');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const storageKey = 'work-navigator:v3:' + model.id;
+  const labels = {
+    done: '✓ 完了', canceled: '— 中止', ready: '○ 着手候補', running: '▶ AI実行中',
+    verifying: '◎ 検証中', human_wait: '! 人間待ち', blocked: '○ 依存待ち',
+    unknown: '? 状態未確認', pending: '準備待ち', deferred: '保留',
+    stale: '古い資料', missing: '資料なし',
+  };
+  const materialStatus = { ready: '準備済み', stale: '古い資料', missing: '資料なし', unknown: '鮮度未確認' };
+  const artifactKinds = {
+    decision: '判断', review: 'レビュー', architecture: '設計', research: '調査',
+    evidence: '検証証拠', custom: '資料',
+  };
+  const nodes = new Map();
+  const children = new Map();
+  const dependenciesByTask = new Map();
+  function register(item) {
+    nodes.set(item.id, item);
+    if (!children.has(item.parentId)) children.set(item.parentId, []);
+    children.get(item.parentId).push(item);
+
+  }
+  const projects = model.projects.map(project => ({
+    ...project, projectId: project.sourceId,
+    state: project.stale || project.coverage !== 'complete' ? 'unknown' : 'ready',
+    statusText: project.stale ? '要更新' : (project.coverage === 'complete' ? '' : '取得範囲未確認 · ')
+      + project.doneCount + '/' + project.totalCount + ' 完了 · ' + project.candidateCount + '件対応',
+    subtitle: project.goal ?? '目標未確認',
+  }));
+  for (const item of projects) register(item);
+  for (const item of model.milestones) register({ ...item, statusText: 'マイルストーン' });
+  for (const item of model.tasks) {
+    const statusText = (item.cycle ? '循環依存 · ' : '')
+      + (item.state === 'ready' && !item.canStart ? '? 前提確認待ち' : labels[item.state]);
+    register({ ...item, statusText, mark: statusText[0],
+      subtitle: typeof item.description === 'string' ? item.description : item.sourceId });
+  }
+  for (const item of model.actions) register({ ...item, statusText: labels[item.state] });
+  for (const item of model.artifacts) register({ ...item, statusText: (artifactKinds[item.artifactKind] ?? '資料') + ' · ' + materialStatus[item.freshness] });
+  // Positions survive missing observations. Missing items carry no execution state.
+  let layout = structuredClone(data.layout);
+  for (const entity of Object.values(layout.entities)) {
+    if (nodes.has(entity.id) || !['project', 'milestone', 'task'].includes(entity.kind)) continue;
+    let root = entity;
+    while (root.parentId) root = layout.entities[root.parentId];
+    register({
+      ...entity, title: entity.sourceId, projectId: root.sourceId,
+      state: 'unknown', statusText: '? 取得範囲外', mark: '?', absent: true,
+    });
+  }
+  for (const edge of model.dependencies) {
+    for (const id of new Set([edge.from, edge.to])) {
+      if (!dependenciesByTask.has(id)) dependenciesByTask.set(id, []);
+      dependenciesByTask.get(id).push(edge);
+    }
+  }
+
+  const lookupAction = id => id ? nodes.get('action:' + id) : null;
+  const active = lookupAction(model.validActiveActionId);
+  const recommended = lookupAction(model.recommendedActionId);
+  const current = active ?? recommended;
+  const view = createMapView(map, mini, model, geometry, nodes);
+  const viewport = () => ({ width: map.clientWidth, height: map.clientHeight });
+  const preferences = readPreferences();
+  const missingCount = [...nodes.values()].filter(item => item.absent && ['project', 'task'].includes(item.kind)).length;
+  let autoNext = preferences.autoNext ?? (options.autoNext !== false);
+  let camera;
+  let selected = null;
+  let focused = false;
+  let inspectorOrigin;
+  let inspectorState;
+  let returnFocusId;
+  let editing = false;
+  let transition = options.transition;
+  const workspaceObservedAt = Date.parse(model.capturedAt);
+  const observedTimes = model.projects.filter(project => !project.stale && project.coverage !== 'unknown')
+    .map(project => Date.parse(project.capturedAt)).filter(Number.isFinite);
+  // An open document cannot re-rank against a new snapshot when one observation expires.
+  const expiresAt = Math.min(workspaceObservedAt, ...observedTimes) + 900001;
+  const openedAt = Date.now();
+  let ageStale = model.stale || !Number.isFinite(expiresAt) || openedAt >= expiresAt
+    || Math.max(workspaceObservedAt, ...observedTimes) - openedAt > 60000;
+  let drawing = 0;
+  let animation = 0;
+  let transitionTimer = 0;
+  let savedTimer = 0;
+  const history = [];
+  const pointers = new Map();
+  let drag = null;
+  let suppressClick = false;
+
+  function readPreferences() {
+    if (!options.personal) return {};
+    try {
+      const record = JSON.parse(localStorage.getItem(storageKey)) ?? {};
+      return record.workspaceId === model.id && (!options.layoutToken || record.layoutToken === options.layoutToken) ? record : {};
+    } catch {
+      return {};
+    }
+  }
+  function exportView() {
+    const projects = Object.fromEntries(Object.values(layout.entities)
+      .filter(item => item.kind === 'project' && item.pinned)
+      .map(item => [item.id, { x: item.bounds.x, y: item.bounds.y }]));
+    return { version: 1, workspaceId: model.id, layoutToken: options.layoutToken, camera, autoNext, projects };
+  }
+  function persist() {
+    if (!options.personal) return;
+    clearTimeout(savedTimer);
+    savedTimer = setTimeout(() => {
+      try { localStorage.setItem(storageKey, JSON.stringify(exportView())); } catch { /* File storage varies by browser. */ }
+    }, 160);
+  }
+  function validCamera(value) {
+    return value && Number.isFinite(value.x) && Number.isFinite(value.y) && Math.abs(value.x) < 1e8
+      && Math.abs(value.y) < 1e8 && Number.isFinite(value.zoom) && value.zoom >= 0.000001 && value.zoom <= 8;
+  }
+  function applySavedProjects(saved) {
+    const proposed = Object.values(layout.entities).filter(item => item.kind === 'project').map(item => {
+      const position = saved?.[item.id];
+      if (!position || !Number.isFinite(position.x) || !Number.isFinite(position.y)
+        || Math.abs(position.x) >= 1e8 || Math.abs(position.y) >= 1e8) return item;
+      return { ...item, pinned: true, bounds: { ...item.bounds, x: position.x, y: position.y } };
+    });
+    if (proposed.some((item, index) => proposed.slice(index + 1).some(other => intersects(item.bounds, other.bounds, 96)))) return;
+    for (const item of proposed) layout.entities[item.id] = item;
+  }
+
+  function element(tag, className, label) {
+    const item = document.createElement(tag);
+    if (className) item.className = className;
+    if (label !== undefined && label !== null) item.textContent = label;
+    return item;
+  }
+  function button(label, handler, className) {
+    const control = element('button', className, label);
+    control.type = 'button';
+    control.addEventListener('click', handler);
+    return control;
+  }
+  function link(url, label) {
+    const anchor = element('a', '', label ?? url);
+    anchor.href = url;
+    anchor.target = '_blank';
+    anchor.rel = 'noopener noreferrer';
+    return anchor;
+  }
+  function itemButton(item, label = item.title, zoom = true) {
+    return button(label, event => show(item.id, { zoom, origin: event.currentTarget }));
+  }
+  function list(items, container, fallback) {
+    if (!items.length && fallback) container.append(element('p', 'sub', fallback));
+    if (!items.length) return;
+    const group = element('div', 'list');
+    group.append(...items);
+    container.append(group);
+  }
+  function heading(parent, title) { parent.append(element('h3', '', title)); }
+  function actionMaterials(item) { return children.get(item.id) ?? []; }
+
+  function renderStatus() {
+    const urgent = model.candidateIds.map(lookupAction).filter(action => action?.urgent);
+    const counts = element('strong', '', ageStale ? '取得情報の更新が必要'
+      : model.candidateIds.length + '件 対応候補 · ' + model.tasks.filter(task => ['running', 'verifying'].includes(task.state)).length + '件 AI実行・検証');
+    const date = element('p', '', '取得 ' + model.capturedAt.replace('T', ' ').replace('Z', ' UTC'));
+    const warning = [];
+    if (model.coverage !== 'complete' || model.gaps.length || missingCount) warning.push('取得範囲に未確認あり');
+    if (urgent.length && !ageStale) warning.push('緊急 ' + urgent.length + '件');
+    byId('status').replaceChildren(counts, date);
+    if (warning.length) byId('status').append(element('p', 'warning', warning.join(' · ')));
+  }
+
+  function renderWork() {
+    const now = byId('now');
+    const where = byId('where');
+    const next = byId('next');
+    now.replaceChildren();
+    where.replaceChildren();
+    next.replaceChildren();
+    const kicker = element('div', 'kicker', 'NOW');
+    now.append(kicker);
+    const action = ageStale ? null : current;
+    if (action) {
+      kicker.append(element('span', 'tag', active ? '作業中' : '推薦'));
+      now.append(element('h2', '', action.title));
+      const reason = element('div', 'whydone');
+      heading(reason, 'WHY · なぜ今か');
+      reason.append(element('p', '', action.why));
+      heading(reason, 'DONE · 完了条件');
+      reason.append(element('p', '', action.doneWhen));
+      now.append(reason);
+      const packets = actionMaterials(action);
+      const summary = packets.length ? [...new Set(packets.map(artifact => materialStatus[artifact.freshness]))].join(' · ')
+        : materialStatus[action.packetStatus === 'ready' ? 'unknown' : action.packetStatus] ?? '資料なし';
+      now.append(element('small', '', summary));
+      list(packets.map(artifact => itemButton(artifact, artifact.title + ' ↗')), now);
+      if (!packets.length) list([itemButton(action, 'Action の根拠を見る')], now);
+      const task = nodes.get(action.taskId);
+      const project = nodes.get('project:' + action.projectId);
+      where.append(element('div', 'kicker', 'WHERE'), element('h3', '', project.title),
+        element('p', 'sub', project.goal ?? '目標未確認'));
+      const nearby = (dependenciesByTask.get(task.id) ?? []).filter(edge => edge.confidence === 'confirmed');
+      const before = nearby.filter(edge => edge.to === task.id).map(edge => nodes.get(edge.from)?.title ?? edge.sourceId);
+      const after = nearby.filter(edge => edge.from === task.id).map(edge => nodes.get(edge.to)?.title).filter(Boolean);
+      if (before.length) where.append(element('small', '', '先行 ' + before.slice(0, 2).join('、')));
+      where.append(itemButton(task));
+      if (after.length) where.append(element('small', '', '後続 ' + after.slice(0, 2).join('、')));
+      const candidates = model.candidateIds.map(lookupAction).filter(item => item && item.id !== action.id);
+      next.append(element('summary', '', 'NEXT · 暫定候補 ' + Math.min(2, candidates.length) + '件'));
+      list(candidates.slice(0, 2).map(item => itemButton(item, (item.urgent ? '緊急 · ' : '') + item.title)), next, '追加候補なし');
+    } else {
+      now.append(element('h2', '', ageStale ? '状態を再取得してください' : model.message));
+      where.append(element('div', 'kicker', 'WHERE'), element('p', 'sub', model.name));
+      next.append(element('summary', '', 'NEXT · 暫定候補'), element('p', 'sub', '表示できる候補はありません'));
+    }
+    if (!ageStale && model.coverage !== 'complete') now.append(element('small', '', '確認できた範囲での案内'));
+    if (model.activeActionId && !active) now.append(element('small', '', '記録上の作業中 Action は再確認が必要です'));
+    const notice = byId('alerts');
+    const details = [...model.gaps, ...data.warnings, ...layout.issues,
+      ...(missingCount ? ['以前の取得対象 ' + missingCount + '件の状態が未確認です'] : []),
+      ...layout.unplaced.map(id => (nodes.get(id)?.title ?? id) + ' の空き領域がありません')];
+    notice.hidden = !details.length;
+    notice.replaceChildren(element('summary', '', '確認事項 ' + details.length + '件'));
+    for (const detail of details) notice.append(element('p', '', detail));
+  }
+
+  function renderTransition() {
+    const notice = byId('transition');
+    notice.hidden = !transition;
+    if (!transition) return;
+    notice.replaceChildren(element('h3', '', 'Action 完了'),
+      element('p', '', nodes.get(transition.completedId)?.title ?? transition.completedId));
+    if (transition.unlocked.length) notice.append(element('p', '', '新たに着手可能 ' + transition.unlocked.length + '件'));
+    const target = nodes.get(transition.nextId);
+    if (target && !ageStale) {
+      notice.append(element('p', '', transition.ready ? '次の候補の資料は準備済みです' : '次の候補の資料を準備・再確認してください'));
+      notice.append(itemButton(target, '次の候補を見る'));
+    } else if (ageStale || model.gaps.length || model.coverage !== 'complete') {
+      notice.append(element('p', '', '次の作業は状態の確認後に案内できます'));
+    } else notice.append(element('p', '', '取得時点で次の対応候補はありません'));
+  }
+
+  function breadcrumbs() {
+    const trail = [];
+    let item = nodes.get(selected);
+    while (item) {
+      trail.unshift(item);
+      item = nodes.get(layout.entities[item.id]?.parentId ?? item.parentId);
+    }
+    const crumbs = byId('crumbs');
+    crumbs.replaceChildren(button(model.name, overview));
+    for (const entry of trail) {
+      crumbs.append(element('span', '', '›'), button(entry.title, event => {
+        show(entry.id, { zoom: true, origin: event.currentTarget, inspect: false });
+      }));
+    }
+  }
+
+  function details(item) {
+    const body = byId('inspector-body');
+    body.replaceChildren(element('h2', '', item.title));
+    const label = ageStale && item.kind === 'artifact' && item.freshness === 'ready' ? '鮮度の再確認が必要'
+      : ageStale && item.kind !== 'artifact' ? '取得情報は要更新' : item.statusText;
+    body.append(element('p', 'sub', label));
+    if (item.absent) return;
+    if (item.kind === 'project' || item.kind === 'milestone') {
+      if (item.goal) body.append(element('p', '', item.goal));
+      if (item.capturedAt) body.append(element('small', '', '取得 ' + item.capturedAt + ' · ' + item.coverage));
+      const own = children.get(item.id) ?? [];
+      list(own.filter(child => !child.hidden).map(child => itemButton(child)), body, '取得したタスクはありません');
+    }
+    if (item.kind === 'task') {
+      if (item.url) body.append(link(item.url, 'GitHub Issue ↗'));
+      if (typeof item.description === 'string') body.append(element('p', '', item.description));
+      if (Array.isArray(item.acceptanceCriteria)) {
+        heading(body, '受け入れ条件');
+        for (const criterion of item.acceptanceCriteria) {
+          if (typeof criterion === 'string') body.append(element('p', '', criterion));
+        }
+      }
+      const edges = dependenciesByTask.get(item.id) ?? [];
+      for (const [direction, title] of [['to', '先行条件'], ['from', '後続タスク']]) {
+        heading(body, title);
+        const related = edges.filter(edge => edge[direction] === item.id).map(edge => {
+          const other = nodes.get(direction === 'to' ? edge.from : edge.to);
+          const uncertain = edge.confidence === 'inferred' ? ' · 推測・未確認' : '';
+          return other ? itemButton(other, other.title + uncertain + (other.projectId !== item.projectId ? ' · 横断' : ''))
+            : element('p', 'sub', '? ' + edge.sourceId + uncertain);
+        });
+        list(related, body, item.dependencyStatus === 'unknown' ? '依存関係が未確認' : '登録なし');
+      }
+      heading(body, 'Action');
+      list((children.get(item.id) ?? []).map(action => itemButton(action)), body, '登録なし');
+    }
+    if (item.kind === 'action') {
+      heading(body, 'WHY');
+      body.append(element('p', '', item.why));
+      heading(body, 'DONE');
+      body.append(element('p', '', item.doneWhen));
+      for (const source of item.evidence) body.append(link(source, '根拠 ↗'), element('br'));
+      heading(body, '判断・検証資料');
+      list(actionMaterials(item).map(artifact => itemButton(artifact)), body, '資料なし');
+      body.append(element('small', '', '開始・保留・完了の指示は Skill のチャットで行います。'));
+    }
+    if (item.kind === 'artifact') {
+      body.append(element('p', 'sub', (artifactKinds[item.artifactKind] ?? '資料') + ' · ' + (item.generatedAt ?? '生成日時未確認')));
+      for (const version of item.revisions) body.append(element('small', '', version), element('br'));
+      for (const source of item.evidence) body.append(link(source, '根拠 ↗'), element('br'));
+      if (item.external) body.append(link(item.external, '資料を開く ↗'));
+      if (item.body) {
+        const frame = element('iframe');
+        frame.title = item.title;
+        frame.setAttribute('sandbox', '');
+        frame.referrerPolicy = 'no-referrer';
+        frame.srcdoc = artifactDocument(item.body);
+        body.append(frame);
+      } else if (item.local) {
+        body.append(element('small', '', 'Skill で開く · ' + item.local));
+      } else if (!item.external) body.append(element('p', 'sub', 'この表示先から開ける資料はありません'));
+    }
+  }
+
+  function scheduleDraw(force = false) {
+    if (drawing) return;
+    drawing = requestAnimationFrame(() => {
+      drawing = 0;
+      if (!camera) return;
+      byId('scale').textContent = Number((camera.zoom * 100).toFixed(1)) + '%';
+      const size = viewport();
+      const overviewZoom = fitBounds(view.area(), size, 55, 0.9).zoom;
+      view.draw({ camera, selected, focus: focused, overview: !focused && !selected && camera.zoom <= overviewZoom * 1.12,
+        current, active, recommended, transition, ageStale }, size, { force });
+      if (returnFocusId) {
+        const replacement = [...map.querySelectorAll('[data-entity]')].find(node => node.dataset.entity === returnFocusId);
+        if (replacement || !animation) {
+          (replacement ?? map).focus({ preventScroll: true });
+          returnFocusId = null;
+        }
+      }
+    });
+  }
+  function cancelMotion() {
+    cancelAnimationFrame(animation);
+    clearTimeout(transitionTimer);
+    animation = transitionTimer = 0;
+  }
+  function move(target, { cross, duration = 320 } = {}) {
+    cancelMotion();
+    if (!camera || reduced.matches || !duration) {
+      camera = target;
+      scheduleDraw(true);
+      persist();
+      return;
+    }
+    const start = camera;
+    const started = performance.now();
+    const frames = [{ at: 0, value: start }];
+    if (cross) {
+      const fit = fitBounds(unionBounds(cross), viewport(), 72);
+      const zoom = Math.min(fit.zoom, start.zoom, target.zoom);
+      frames.push({ at: 0.34, value: { ...start, zoom } }, { at: 0.68, value: { ...target, zoom } });
+    }
+    frames.push({ at: 1, value: target });
+    function tick(time) {
+      const progress = Math.max(0, Math.min(1, (time - started) / duration));
+      const endIndex = frames.findIndex(frame => frame.at >= progress && frame.at !== 0);
+      const from = frames[endIndex - 1];
+      const to = frames[endIndex];
+      const portion = (progress - from.at) / (to.at - from.at);
+      const mix = portion * portion * (3 - 2 * portion);
+      camera = {
+        x: from.value.x + (to.value.x - from.value.x) * mix,
+        y: from.value.y + (to.value.y - from.value.y) * mix,
+        zoom: from.value.zoom * Math.pow(to.value.zoom / from.value.zoom, mix),
+      };
+      scheduleDraw();
+      if (progress < 1) animation = requestAnimationFrame(tick);
+      else {
+        animation = 0;
+        persist();
+      }
+    }
+    animation = requestAnimationFrame(tick);
+  }
+
+  function remember() {
+    if (!camera) return;
+    history.push({ camera, selected, focused });
+    if (history.length > 30) history.shift();
+    byId('back').disabled = false;
+  }
+  function closeDetail(restore = true) {
+    if (inspector.hidden) return;
+    inspector.hidden = true;
+    byId('inspector-body').replaceChildren();
+    if (restore && inspectorState) {
+      ({ selected, focused } = inspectorState);
+      if (inspectorState.camera) move(inspectorState.camera, { duration: 180 });
+      breadcrumbs();
+    }
+    if (restore) {
+      if (inspectorOrigin?.dataset.entity) {
+        returnFocusId = inspectorOrigin.dataset.entity;
+        scheduleDraw();
+      } else if (inspectorOrigin?.isConnected && !inspectorOrigin.closest('[hidden]')) {
+        inspectorOrigin.focus({ preventScroll: true });
+      } else map.focus({ preventScroll: true });
+    }
+    inspectorState = inspectorOrigin = null;
+  }
+  function back() {
+    cancelMotion();
+    if (!inspector.hidden) {
+      closeDetail();
+      return;
+    }
+    const previous = history.pop();
+    if (!previous) return;
+    ({ selected, focused } = previous);
+    move(previous.camera, { duration: 240 });
+    breadcrumbs();
+    byId('back').disabled = !history.length;
+  }
+
+  function show(id, { zoom = false, focus = false, initial = false, origin, inspect = true } = {}) {
+    const item = nodes.get(id);
+    if (!item || item.hidden) return;
+    returnFocusId = null;
+    const previous = nodes.get(selected);
+    if (!initial && (selected !== id || zoom)) remember();
+    if (inspect && inspector.hidden) {
+      inspectorState = { camera, selected, focused };
+      inspectorOrigin = origin ?? document.activeElement;
+    }
+    selected = id;
+    focused = focus || (focused && item.projectId === current?.projectId
+      && (item.id === current?.taskId || item.taskId === current?.taskId));
+    breadcrumbs();
+    if (inspect) {
+      details(item);
+      inspector.hidden = false;
+      byId('close-inspector').focus({ preventScroll: true });
+    } else closeDetail(false);
+    const bounds = view.bounds(item.taskId ?? id) ?? view.bounds('project:' + item.projectId);
+    if (zoom && bounds) {
+      const cross = previous?.projectId && previous.projectId !== item.projectId
+        ? [view.bounds('project:' + previous.projectId), view.bounds('project:' + item.projectId)].filter(Boolean)
+        : null;
+      const target = fitBounds(bounds, viewport(), focus ? 82 : 62, item.kind === 'project' ? 1.5 : focus ? 1.65 : 2.1);
+      move(target, { cross: cross?.length === 2 ? cross : null,
+        duration: initial ? 0 : cross?.length === 2 ? 650 : previous?.taskId && previous.taskId === item.taskId ? 190 : 320 });
+    } else {
+      scheduleDraw(true);
+      persist();
+    }
+  }
+  function overview(initial = false) {
+    returnFocusId = null;
+    if (initial !== true) remember();
+    selected = null;
+    focused = false;
+    closeDetail(false);
+    breadcrumbs();
+    move(fitBounds(view.area(), viewport(), 55, 0.9), { duration: initial === true ? 0 : 380 });
+  }
+  function focusCurrent(initial = false) {
+    if (current && !ageStale) show(current.id, { zoom: true, focus: true, initial: initial === true, inspect: false });
+    else overview(initial);
+  }
+
+  function center() { return { x: map.clientWidth / 2, y: map.clientHeight / 2 }; }
+  function point(event) {
+    const rect = map.getBoundingClientRect();
+    return { x: event.clientX - rect.left, y: event.clientY - rect.top };
+  }
+  function userMove(next) {
+    cancelMotion();
+    camera = next;
+    scheduleDraw(true);
+    persist();
+  }
+  function zoomBy(factor, pivot = center()) {
+    const next = zoomAt(camera, viewport(), pivot, camera.zoom * factor);
+    if (focused && next.zoom * (view.bounds(current?.taskId)?.width ?? 0) < 260) {
+      focused = false;
+      selected = null;
+      breadcrumbs();
+    }
+    userMove(next);
+  }
+  function pan(dx, dy) { userMove({ ...camera, x: camera.x - dx / camera.zoom, y: camera.y - dy / camera.zoom }); }
+
+  function pointerMetrics() {
+    const [a, b] = pointers.values();
+    if (!b) return { center: a, distance: 0 };
+    return { center: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, distance: Math.hypot(a.x - b.x, a.y - b.y) };
+  }
+  map.addEventListener('pointerdown', event => {
+    if (event.button !== 0 || !camera || pointers.size >= 2) return;
+    cancelMotion();
+    if (!pointers.size) suppressClick = false;
+    pointers.set(event.pointerId, point(event));
+    const id = event.target.closest('[data-entity]')?.dataset.entity;
+    const entity = layout.entities[id];
+    drag = pointers.size === 1 && editing && entity?.kind === 'project'
+      ? { id, origin: point(event), bounds: { ...entity.bounds } } : null;
+    // Delay capture for a mouse click on a node so the click still reaches it.
+    if (!id || event.pointerType !== 'mouse' || pointers.size > 1) map.setPointerCapture(event.pointerId);
+  });
+  map.addEventListener('pointermove', event => {
+    if (!pointers.has(event.pointerId) || !camera) return;
+    const before = pointerMetrics();
+    pointers.set(event.pointerId, point(event));
+    const after = pointerMetrics();
+    if (drag) {
+      const dx = after.center.x - drag.origin.x;
+      const dy = after.center.y - drag.origin.y;
+      if (Math.hypot(dx, dy) > 4) {
+        suppressClick = true;
+        map.setPointerCapture(event.pointerId);
+        const item = layout.entities[drag.id];
+        const bounds = { ...drag.bounds, x: drag.bounds.x + dx / camera.zoom, y: drag.bounds.y + dy / camera.zoom };
+        const collision = Object.values(layout.entities).some(other => other.kind === 'project'
+          && other.id !== item.id && intersects(other.bounds, bounds, 96));
+        if (!collision) {
+          item.bounds = bounds;
+          item.pinned = true;
+          view.configure(layout);
+          scheduleDraw();
+          byId('layout-status').textContent = '配置を変更しました';
+        } else byId('layout-status').textContent = '領域が重なるため配置できません';
+      }
+      return;
+    }
+    const dx = after.center.x - before.center.x;
+    const dy = after.center.y - before.center.y;
+    if (!suppressClick && pointers.size === 1 && Math.hypot(dx, dy) < 2) return;
+    suppressClick = true;
+    map.setPointerCapture(event.pointerId);
+    map.classList.add('dragging');
+    const panned = { ...camera, x: camera.x - dx / camera.zoom, y: camera.y - dy / camera.zoom };
+    userMove(before.distance > 0 && after.distance > 0
+      ? zoomAt(panned, viewport(), after.center, panned.zoom * after.distance / before.distance) : panned);
+  });
+  function endPointer(event) {
+    const wasDown = pointers.delete(event.pointerId);
+    if (!wasDown) return;
+    if (event.type === 'pointerup' && !suppressClick && event.pointerType !== 'mouse') {
+      const target = document.elementFromPoint(event.clientX, event.clientY)?.closest('[data-entity]');
+      if (target && map.contains(target)) {
+        suppressClick = true;
+        show(target.dataset.entity, { origin: target });
+      }
+    }
+    if (!pointers.size) {
+      drag = null;
+      map.classList.remove('dragging');
+      persist();
+    }
+  }
+  window.addEventListener('pointerup', endPointer);
+  window.addEventListener('pointercancel', endPointer);
+  map.addEventListener('wheel', event => {
+    event.preventDefault();
+    if (!camera) return;
+    if (!event.ctrlKey && event.deltaMode === 0 && (event.deltaX !== 0 || Math.abs(event.deltaY) % 1 !== 0)) {
+      pan(-event.deltaX, -event.deltaY);
+    } else zoomBy(Math.exp(-event.deltaY * (event.deltaMode ? 0.035 : 0.002)), point(event));
+  }, { passive: false });
+  map.addEventListener('click', event => {
+    if (suppressClick) { suppressClick = false; return; }
+    const node = event.target.closest('[data-entity]');
+    if (node) show(node.dataset.entity, { origin: node });
+  });
+  map.addEventListener('dblclick', event => {
+    if (!editing) {
+      const node = event.target.closest('[data-entity]');
+      if (node) show(node.dataset.entity, { zoom: true, origin: node });
+    }
+  });
+  map.addEventListener('keydown', event => {
+    const node = event.target.closest('[data-entity]');
+    const keys = { ArrowLeft: [70, 0], ArrowRight: [-70, 0], ArrowUp: [0, 70], ArrowDown: [0, -70] };
+    if (Object.hasOwn(keys, event.key)) pan(...keys[event.key]);
+    else if (['+', '='].includes(event.key)) zoomBy(1.25);
+    else if (event.key === '-') zoomBy(0.8);
+    else if (node && ['Enter', ' '].includes(event.key)) show(node.dataset.entity, { zoom: event.shiftKey, origin: node });
+    else return;
+    event.preventDefault();
+  });
+  // Interrupt previous motion before map shortcuts can start a new animation.
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      if (settings.open) {
+        settings.open = false;
+        byId('settings-toggle').focus({ preventScroll: true });
+      } else if (!closeDirectory(true)) back();
+    } else if (animation || transitionTimer) cancelMotion();
+  }, { capture: true });
+  document.addEventListener('pointerdown', event => {
+    returnFocusId = null;
+    if (!map.contains(event.target)) cancelMotion();
+    if (!settings.contains(event.target)) settings.open = false;
+    if (!directory.contains(event.target) && !directoryToggle.contains(event.target)) closeDirectory();
+  });
+  mini.addEventListener('click', event => {
+    const transform = mini.getScreenCTM();
+    if (!transform) return;
+    const target = new DOMPoint(event.clientX, event.clientY).matrixTransform(transform.inverse());
+    remember();
+    focused = false;
+    userMove({ ...camera, x: target.x, y: target.y });
+  });
+
+  byId('overview').addEventListener('click', overview);
+  byId('focus').addEventListener('click', focusCurrent);
+  byId('back').addEventListener('click', back);
+  byId('fit-selection').addEventListener('click', () => {
+    const destination = selected;
+    if (!destination) return;
+    show(destination, { zoom: true, focus: focused, inspect: false });
+    returnFocusId = destination;
+  });
+  byId('close-inspector').addEventListener('click', () => closeDetail());
+  byId('zoom-in').addEventListener('click', () => zoomBy(1.25));
+  byId('zoom-out').addEventListener('click', () => zoomBy(0.8));
+  byId('edit').addEventListener('click', event => {
+    editing = !editing;
+    event.currentTarget.setAttribute('aria-pressed', editing);
+    map.classList.toggle('editing', editing);
+    byId('layout-status').textContent = editing ? 'Project 領域をドラッグして移動できます' : '';
+    if (editing && focused) overview();
+  });
+  byId('export').addEventListener('click', () => {
+    const url = URL.createObjectURL(new Blob([JSON.stringify(exportView(), null, 2)], { type: 'application/json' }));
+    const download = element('a');
+    download.href = url;
+    download.download = 'workspace-view.json';
+    download.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+  const toggle = byId('auto-next');
+  toggle.checked = autoNext;
+  toggle.addEventListener('change', () => {
+    autoNext = toggle.checked;
+    if (!autoNext) cancelMotion();
+    persist();
+  });
+
+  const settings = byId('display-settings');
+  const directory = byId('directory');
+  const directoryToggle = byId('directory-toggle');
+  settings.addEventListener('toggle', () => {
+    if (settings.open) closeDirectory();
+  });
+
+  function closeDirectory(restoreFocus = false) {
+    if (directory.hidden) return false;
+    directory.hidden = true;
+    directoryToggle.setAttribute('aria-expanded', 'false');
+    if (restoreFocus) directoryToggle.focus({ preventScroll: true });
+    return true;
+  }
+
+  let directoryBuilt = false;
+  directoryToggle.addEventListener('click', () => {
+    if (closeDirectory()) return;
+    settings.open = false;
+    if (!directoryBuilt) {
+      directoryBuilt = true;
+      function branch(item) {
+        const li = element('li');
+        li.append(button(item.title, () => {
+          closeDirectory();
+          show(item.id, { zoom: true, origin: directoryToggle });
+        }));
+        const descendants = (children.get(item.id) ?? []).filter(child => !child.hidden);
+        if (descendants.length) {
+          const ul = element('ul');
+          ul.append(...descendants.map(branch));
+          li.append(ul);
+        }
+        return li;
+      }
+      const ul = element('ul');
+      ul.append(...[...nodes.values()].filter(node => node.kind === 'project').map(branch));
+      byId('directory-body').replaceChildren(ul);
+    }
+    directory.hidden = false;
+    directoryToggle.setAttribute('aria-expanded', 'true');
+    directory.querySelector('button')?.focus({ preventScroll: true });
+  });
+
+  function initialize() {
+    if (!viewport().width || !viewport().height) return;
+    if (camera) { scheduleDraw(); return; }
+    applySavedProjects(preferences.projects);
+    view.configure(layout);
+    renderStatus();
+    renderWork();
+    renderTransition();
+    const restore = preferences.camera ?? options.camera;
+    if (transition) {
+      show(transition.completedId, { zoom: true, initial: true, inspect: false });
+      if (validCamera(restore)) camera = restore;
+      if (autoNext && transition.ready && transition.nextId && !ageStale) {
+        transitionTimer = setTimeout(() => show(transition.nextId, { zoom: true, focus: true, inspect: false }), reduced.matches ? 0 : 450);
+      }
+    } else if (options.view === 'workspace') overview(true);
+    else if (options.view.startsWith('project:')) show(options.view, { zoom: true, initial: true, inspect: false });
+    else if (options.view === 'resume' && validCamera(restore)) {
+      overview(true);
+      camera = restore;
+    } else focusCurrent(true);
+    if (!camera) overview(true);
+  }
+  new ResizeObserver(initialize).observe(map);
+  initialize();
+  if (!ageStale) {
+    setTimeout(() => {
+      ageStale = true;
+      cancelMotion();
+      focused = false;
+      renderStatus();
+      renderWork();
+      renderTransition();
+      if (!inspector.hidden && nodes.has(selected)) details(nodes.get(selected));
+      scheduleDraw();
+    }, Math.max(0, expiresAt - Date.now()));
+  }
+})({"model":{"id":"開発ワークスペース（サンプル）","name":"開発ワークスペース（サンプル）","capturedAt":"2026-12-05T04:49:00Z","coverage":"complete","stale":true,"gaps":["ECプラットフォーム：取得情報が古い／未確認","社内業務ツール：取得情報が古い／未確認","共通基盤：取得情報が古い／未確認","example/shop#10 の状態が未確認","example/shop#142 の状態が未確認","example/shop#144 の状態が未確認","example/shop#145 の状態が未確認","example/shop#146 の状態が未確認","example/shop#143 の状態が未確認","example/shop#147 の状態が未確認","example/shop#148 の状態が未確認","example/internal#10 の状態が未確認","example/internal#11 の状態が未確認","example/internal#12 の状態が未確認","example/internal#13 の状態が未確認","example/platform#21 の状態が未確認","example/platform#22 の状態が未確認","example/platform#23 の状態が未確認","example/shop#142:decision の担当・状態・前提に未確認事項","example/shop#143:review の担当・状態・前提に未確認事項","example/shop#148:planning の担当・状態・前提に未確認事項","example/internal#12:review の担当・状態・前提に未確認事項","example/platform#23:decision の担当・状態・前提に未確認事項","取得時刻が古いか未来です。再取得してください。"],"message":"状態を再取得してください","activeActionId":null,"validActiveActionId":null,"recommendedActionId":null,"candidateIds":[],"projects":[{"id":"project:shop","kind":"project","sourceId":"shop","parentId":null,"title":"ECプラットフォーム","goal":"注文管理機能をリリース可能にする","repositories":["example/shop"],"capturedAt":"2026-12-05T04:49:00Z","coverage":"complete","stale":true,"doneCount":0,"totalCount":8,"candidateCount":0},{"id":"project:internal","kind":"project","sourceId":"internal","parentId":null,"title":"社内業務ツール","goal":"月次集計の自動化","repositories":["example/internal"],"capturedAt":"2026-12-05T04:49:00Z","coverage":"complete","stale":true,"doneCount":0,"totalCount":4,"candidateCount":0},{"id":"project:platform","kind":"project","sourceId":"platform","parentId":null,"title":"共通基盤","goal":"共通APIとログ基盤の整備","repositories":["example/platform"],"capturedAt":"2026-12-05T04:49:00Z","coverage":"complete","stale":true,"doneCount":0,"totalCount":3,"candidateCount":0}],"milestones":[],"tasks":[{"dependsOn":[],"dependencyStatus":"known","title":"基盤設計","id":"task:example/shop#10","sourceId":"example/shop#10","kind":"task","projectId":"shop","parentId":"project:shop","milestoneId":null,"cycle":false,"state":"unknown","canStart":false,"hidden":false,"url":"https://github.com/example/shop/issues/10"},{"dependsOn":["example/shop#10"],"dependencyStatus":"known","title":"認可仕様","id":"task:example/shop#142","sourceId":"example/shop#142","kind":"task","projectId":"shop","parentId":"project:shop","milestoneId":null,"cycle":false,"state":"unknown","canStart":false,"hidden":false,"url":"https://github.com/example/shop/issues/142"},{"dependsOn":["example/shop#142"],"dependencyStatus":"known","title":"注文API","id":"task:example/shop#144","sourceId":"example/shop#144","kind":"task","projectId":"shop","parentId":"project:shop","milestoneId":null,"cycle":false,"state":"unknown","canStart":false,"hidden":false,"url":"https://github.com/example/shop/issues/144"},{"dependsOn":["example/shop#142"],"dependencyStatus":"known","title":"注文画面","id":"task:example/shop#145","sourceId":"example/shop#145","kind":"task","projectId":"shop","parentId":"project:shop","milestoneId":null,"cycle":false,"state":"unknown","canStart":false,"hidden":false,"url":"https://github.com/example/shop/issues/145"},{"dependsOn":["example/shop#144","example/shop#145","example/shop#143"],"dependencyStatus":"known","title":"統合E2E","id":"task:example/shop#146","sourceId":"example/shop#146","kind":"task","projectId":"shop","parentId":"project:shop","milestoneId":null,"cycle":false,"state":"unknown","canStart":false,"hidden":false,"url":"https://github.com/example/shop/issues/146"},{"dependsOn":["example/shop#10"],"dependencyStatus":"known","title":"在庫同期","id":"task:example/shop#143","sourceId":"example/shop#143","kind":"task","projectId":"shop","parentId":"project:shop","milestoneId":null,"cycle":false,"state":"unknown","canStart":false,"hidden":false,"url":"https://github.com/example/shop/issues/143"},{"dependsOn":["example/shop#10"],"dependencyStatus":"known","title":"通知処理","id":"task:example/shop#147","sourceId":"example/shop#147","kind":"task","projectId":"shop","parentId":"project:shop","milestoneId":null,"cycle":false,"state":"unknown","canStart":false,"hidden":false,"url":"https://github.com/example/shop/issues/147"},{"dependsOn":["example/shop#10"],"dependencyStatus":"known","title":"通知の受入条件","id":"task:example/shop#148","sourceId":"example/shop#148","kind":"task","projectId":"shop","parentId":"project:shop","milestoneId":null,"cycle":false,"state":"unknown","canStart":false,"hidden":false,"url":"https://github.com/example/shop/issues/148"},{"dependsOn":[],"dependencyStatus":"known","title":"要件整理","id":"task:example/internal#10","sourceId":"example/internal#10","kind":"task","projectId":"internal","parentId":"project:internal","milestoneId":null,"cycle":false,"state":"unknown","canStart":false,"hidden":false,"url":"https://github.com/example/internal/issues/10"},{"dependsOn":["example/internal#10"],"dependencyStatus":"known","title":"集計バッチ","id":"task:example/internal#11","sourceId":"example/internal#11","kind":"task","projectId":"internal","parentId":"project:internal","milestoneId":null,"cycle":false,"state":"unknown","canStart":false,"hidden":false,"url":"https://github.com/example/internal/issues/11"},{"dependsOn":["example/internal#10"],"dependencyStatus":"known","title":"管理画面レビュー","id":"task:example/internal#12","sourceId":"example/internal#12","kind":"task","projectId":"internal","parentId":"project:internal","milestoneId":null,"cycle":false,"state":"unknown","canStart":false,"hidden":false,"url":"https://github.com/example/internal/issues/12"},{"dependsOn":["example/internal#11","example/internal#12","example/platform#23"],"dependencyStatus":"known","title":"統合検証","id":"task:example/internal#13","sourceId":"example/internal#13","kind":"task","projectId":"internal","parentId":"project:internal","milestoneId":null,"cycle":false,"state":"unknown","canStart":false,"hidden":false,"url":"https://github.com/example/internal/issues/13"},{"dependsOn":[],"dependencyStatus":"known","title":"共通認証設計","id":"task:example/platform#21","sourceId":"example/platform#21","kind":"task","projectId":"platform","parentId":"project:platform","milestoneId":null,"cycle":false,"state":"unknown","canStart":false,"hidden":false,"url":"https://github.com/example/platform/issues/21"},{"dependsOn":["example/platform#21"],"dependencyStatus":"known","title":"ログ基盤","id":"task:example/platform#22","sourceId":"example/platform#22","kind":"task","projectId":"platform","parentId":"project:platform","milestoneId":null,"cycle":false,"state":"unknown","canStart":false,"hidden":false,"url":"https://github.com/example/platform/issues/22"},{"dependsOn":["example/platform#21"],"dependencyStatus":"known","title":"共通APIの契約確定","id":"task:example/platform#23","sourceId":"example/platform#23","kind":"task","projectId":"platform","parentId":"project:platform","milestoneId":null,"cycle":false,"state":"unknown","canStart":false,"hidden":false,"url":"https://github.com/example/platform/issues/23"}],"actions":[{"title":"注文の認可仕様を確定する","why":"APIと画面の実装がこの判断を待っています。","doneWhen":"閲覧範囲と例外条件を決定し、Issueに記録する。","issueId":"example/shop#142","version":null,"urgent":false,"packetStatus":"missing","id":"action:example/shop#142:decision","sourceId":"example/shop#142:decision","actionKind":"decision","kind":"action","projectId":"shop","parentId":"task:example/shop#142","taskId":"task:example/shop#142","state":"unknown","evidence":["https://github.com/example/shop/issues/142"]},{"title":"在庫同期のPRをレビューする","why":"サンプルでは必須CI確認済み。","doneWhen":"対象SHAの検証証拠を確認し、承認または差し戻しを記録する。","issueId":"example/shop#143","version":null,"urgent":false,"packetStatus":"missing","id":"action:example/shop#143:review","sourceId":"example/shop#143:review","actionKind":"review","kind":"action","projectId":"shop","parentId":"task:example/shop#143","taskId":"task:example/shop#143","state":"unknown","evidence":["https://github.com/example/shop/issues/143"]},{"title":"通知機能の受け入れ条件を定義する","why":"AIに委任可能な条件を明確にする。","doneWhen":"通知条件・失敗時の振る舞いを定義する。","issueId":"example/shop#148","version":null,"urgent":false,"packetStatus":"missing","id":"action:example/shop#148:planning","sourceId":"example/shop#148:planning","actionKind":"planning","kind":"action","projectId":"shop","parentId":"task:example/shop#148","taskId":"task:example/shop#148","state":"unknown","evidence":["https://github.com/example/shop/issues/148"]},{"title":"管理画面の動作をレビューする","why":"サンプルでは必須CIを確認済み。","doneWhen":"操作結果と対象SHAを確認してレビュー結果を記録する。","issueId":"example/internal#12","version":null,"urgent":false,"packetStatus":"missing","id":"action:example/internal#12:review","sourceId":"example/internal#12:review","actionKind":"review","kind":"action","projectId":"internal","parentId":"task:example/internal#12","taskId":"task:example/internal#12","state":"unknown","evidence":["https://github.com/example/internal/issues/12"]},{"title":"共通APIの契約を確定する","why":"社内ツールの統合検証にも関係する。","doneWhen":"契約仕様を確定してIssueに記録する。","issueId":"example/platform#23","version":null,"urgent":false,"packetStatus":"missing","id":"action:example/platform#23:decision","sourceId":"example/platform#23:decision","actionKind":"decision","kind":"action","projectId":"platform","parentId":"task:example/platform#23","taskId":"task:example/platform#23","state":"unknown","evidence":["https://github.com/example/platform/issues/23"]}],"artifacts":[],"dependencies":[{"from":"task:example/shop#10","to":"task:example/shop#142","confidence":"confirmed","sourceId":"example/shop#10"},{"from":"task:example/shop#142","to":"task:example/shop#144","confidence":"confirmed","sourceId":"example/shop#142"},{"from":"task:example/shop#142","to":"task:example/shop#145","confidence":"confirmed","sourceId":"example/shop#142"},{"from":"task:example/shop#144","to":"task:example/shop#146","confidence":"confirmed","sourceId":"example/shop#144"},{"from":"task:example/shop#145","to":"task:example/shop#146","confidence":"confirmed","sourceId":"example/shop#145"},{"from":"task:example/shop#143","to":"task:example/shop#146","confidence":"confirmed","sourceId":"example/shop#143"},{"from":"task:example/shop#10","to":"task:example/shop#143","confidence":"confirmed","sourceId":"example/shop#10"},{"from":"task:example/shop#10","to":"task:example/shop#147","confidence":"confirmed","sourceId":"example/shop#10"},{"from":"task:example/shop#10","to":"task:example/shop#148","confidence":"confirmed","sourceId":"example/shop#10"},{"from":"task:example/internal#10","to":"task:example/internal#11","confidence":"confirmed","sourceId":"example/internal#10"},{"from":"task:example/internal#10","to":"task:example/internal#12","confidence":"confirmed","sourceId":"example/internal#10"},{"from":"task:example/internal#11","to":"task:example/internal#13","confidence":"confirmed","sourceId":"example/internal#11"},{"from":"task:example/internal#12","to":"task:example/internal#13","confidence":"confirmed","sourceId":"example/internal#12"},{"from":"task:example/platform#23","to":"task:example/internal#13","confidence":"confirmed","sourceId":"example/platform#23"},{"from":"task:example/platform#21","to":"task:example/platform#22","confidence":"confirmed","sourceId":"example/platform#21"},{"from":"task:example/platform#21","to":"task:example/platform#23","confidence":"confirmed","sourceId":"example/platform#21"}]},"layout":{"version":1,"workspaceId":"開発ワークスペース（サンプル）","entities":{"project:internal":{"id":"project:internal","sourceId":"internal","kind":"project","parentId":null,"bounds":{"x":0,"y":0,"width":1226,"height":550},"pinned":false},"task:example/internal#10":{"id":"task:example/internal#10","sourceId":"example/internal#10","kind":"task","parentId":"project:internal","bounds":{"x":30,"y":100,"width":310,"height":156},"pinned":false},"task:example/internal#11":{"id":"task:example/internal#11","sourceId":"example/internal#11","kind":"task","parentId":"project:internal","bounds":{"x":406,"y":100,"width":310,"height":156},"pinned":false},"task:example/internal#12":{"id":"task:example/internal#12","sourceId":"example/internal#12","kind":"task","parentId":"project:internal","bounds":{"x":406,"y":284,"width":310,"height":156},"pinned":false},"task:example/internal#13":{"id":"task:example/internal#13","sourceId":"example/internal#13","kind":"task","parentId":"project:internal","bounds":{"x":782,"y":100,"width":310,"height":156},"pinned":false},"project:platform":{"id":"project:platform","sourceId":"platform","kind":"project","parentId":null,"bounds":{"x":0,"y":646,"width":850,"height":550},"pinned":false},"task:example/platform#21":{"id":"task:example/platform#21","sourceId":"example/platform#21","kind":"task","parentId":"project:platform","bounds":{"x":30,"y":100,"width":310,"height":156},"pinned":false},"task:example/platform#22":{"id":"task:example/platform#22","sourceId":"example/platform#22","kind":"task","parentId":"project:platform","bounds":{"x":406,"y":100,"width":310,"height":156},"pinned":false},"task:example/platform#23":{"id":"task:example/platform#23","sourceId":"example/platform#23","kind":"task","parentId":"project:platform","bounds":{"x":406,"y":284,"width":310,"height":156},"pinned":false},"project:shop":{"id":"project:shop","sourceId":"shop","kind":"project","parentId":null,"bounds":{"x":1322,"y":0,"width":1602,"height":896},"pinned":false},"task:example/shop#10":{"id":"task:example/shop#10","sourceId":"example/shop#10","kind":"task","parentId":"project:shop","bounds":{"x":30,"y":100,"width":310,"height":156},"pinned":false},"task:example/shop#142":{"id":"task:example/shop#142","sourceId":"example/shop#142","kind":"task","parentId":"project:shop","bounds":{"x":406,"y":100,"width":310,"height":156},"pinned":false},"task:example/shop#143":{"id":"task:example/shop#143","sourceId":"example/shop#143","kind":"task","parentId":"project:shop","bounds":{"x":406,"y":284,"width":310,"height":156},"pinned":false},"task:example/shop#147":{"id":"task:example/shop#147","sourceId":"example/shop#147","kind":"task","parentId":"project:shop","bounds":{"x":406,"y":468,"width":310,"height":156},"pinned":false},"task:example/shop#148":{"id":"task:example/shop#148","sourceId":"example/shop#148","kind":"task","parentId":"project:shop","bounds":{"x":406,"y":652,"width":310,"height":156},"pinned":false},"task:example/shop#144":{"id":"task:example/shop#144","sourceId":"example/shop#144","kind":"task","parentId":"project:shop","bounds":{"x":782,"y":100,"width":310,"height":156},"pinned":false},"task:example/shop#145":{"id":"task:example/shop#145","sourceId":"example/shop#145","kind":"task","parentId":"project:shop","bounds":{"x":782,"y":284,"width":310,"height":156},"pinned":false},"task:example/shop#146":{"id":"task:example/shop#146","sourceId":"example/shop#146","kind":"task","parentId":"project:shop","bounds":{"x":1158,"y":100,"width":310,"height":156},"pinned":false},"action:example/internal#12:review":{"id":"action:example/internal#12:review","sourceId":"example/internal#12:review","kind":"action","parentId":"task:example/internal#12","bounds":{"x":16,"y":83,"width":22,"height":19},"pinned":false},"action:example/platform#23:decision":{"id":"action:example/platform#23:decision","sourceId":"example/platform#23:decision","kind":"action","parentId":"task:example/platform#23","bounds":{"x":16,"y":83,"width":22,"height":19},"pinned":false},"action:example/shop#142:decision":{"id":"action:example/shop#142:decision","sourceId":"example/shop#142:decision","kind":"action","parentId":"task:example/shop#142","bounds":{"x":16,"y":83,"width":22,"height":19},"pinned":false},"action:example/shop#143:review":{"id":"action:example/shop#143:review","sourceId":"example/shop#143:review","kind":"action","parentId":"task:example/shop#143","bounds":{"x":16,"y":83,"width":22,"height":19},"pinned":false},"action:example/shop#148:planning":{"id":"action:example/shop#148:planning","sourceId":"example/shop#148:planning","kind":"action","parentId":"task:example/shop#148","bounds":{"x":16,"y":83,"width":22,"height":19},"pinned":false}},"unplaced":[],"issues":[]},"options":{"view":"workspace","personal":true},"warnings":[]},{fitBounds,intersects,levelOfDetail,screenToWorld,unionBounds,worldToScreen,zoomAt},function createMapView(map, mini, model, geometry, nodes) {
+  const { worldToScreen, levelOfDetail, intersects, unionBounds } = geometry;
+  const svg = (tag, attrs = {}, content) => {
+    const element = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (const [key, value] of Object.entries(attrs)) element.setAttribute(key, value);
+    if (content !== undefined) element.textContent = content;
+    return element;
+  };
+  const regions = map.querySelector('#regions');
+  const edgesLayer = map.querySelector('#edges');
+  const nodesLayer = map.querySelector('#nodes');
+  const lod = new Map();
+  let world = new Map();
+  let layout;
+  let parents = [];
+  let content = [];
+  let area;
+  let miniRegions;
+  let miniMarker;
+  let miniViewport;
+  function configure(nextLayout) {
+    layout = nextLayout;
+    world = new Map();
+    function absolute(id) {
+      if (world.has(id)) return world.get(id);
+      const { bounds, parentId } = layout.entities[id];
+      const parent = parentId ? absolute(parentId) : { x: 0, y: 0 };
+      const rect = { ...bounds, x: bounds.x + parent.x, y: bounds.y + parent.y };
+      world.set(id, rect);
+      return rect;
+    }
+    for (const id of Object.keys(layout.entities)) absolute(id);
+    parents = [...nodes.values()].filter(item => world.has(item.id) && ['project', 'milestone'].includes(item.kind));
+    parents.sort((a, b) => Number(a.kind === 'milestone') - Number(b.kind === 'milestone'));
+    content = [...nodes.values()].filter(item => world.has(item.id) && !item.hidden && !['project', 'milestone'].includes(item.kind));
+    area = unionBounds(parents.filter(item => item.kind === 'project').map(item => world.get(item.id)));
+    mini.setAttribute('viewBox', [area.x, area.y, area.width, area.height].join(' '));
+    miniRegions = svg('g');
+    miniViewport = svg('rect', { fill: '#14675712', stroke: '#146757', 'stroke-width': 1.3, 'vector-effect': 'non-scaling-stroke' });
+    miniMarker = svg('circle', { fill: '#146757', r: Math.max(area.width / 60, area.height / 60) });
+    for (const parent of parents.filter(item => item.kind === 'project')) {
+      miniRegions.append(svg('rect', { ...world.get(parent.id), fill: parent.state === 'unknown' ? '#dbc9b3' : '#c3d9cf' }));
+    }
+    mini.replaceChildren(miniRegions, miniViewport, miniMarker);
+  }
+
+  function line(from, to, viewport, style, caption, ordinary, offset = 0) {
+    const forward = to.x + to.width / 2 >= from.x + from.width / 2;
+    const x1 = forward ? from.x + from.width : from.x;
+    const x2 = forward ? to.x - 4 : to.x + to.width + 4;
+    const y1 = from.y + from.height / 2;
+    const y2 = to.y + to.height / 2;
+    let points;
+    const overlapsX = Math.abs(x2 - x1) < 20 || (forward ? x2 < x1 : x1 < x2);
+    if (overlapsX) {
+      const side = Math.max(from.x + from.width, to.x + to.width) + 14 + offset;
+      points = [[from.x + from.width, y1], [side, y1], [side, y2], [to.x + to.width + 4, y2]];
+      if (from === to) {
+        points = [[from.x + from.width, y1], [side, y1], [side, from.y - 16],
+          [from.x + from.width / 2, from.y - 16], [from.x + from.width / 2, from.y - 4]];
+      }
+    } else {
+      const turn = (x1 + x2) / 2 + offset;
+      points = [[x1, y1], [turn, y1], [turn, y2], [x2, y2]];
+    }
+    if (!points.slice(1).some(([x, y], index) => {
+      const [oldX, oldY] = points[index];
+      return intersects({ x: Math.min(x, oldX) - 2, y: Math.min(y, oldY) - 2,
+        width: Math.abs(oldX - x) + 4, height: Math.abs(oldY - y) + 4 }, viewport);
+    })) return;
+    const path = svg('path', {
+      d: 'M' + points.map(p => p.join(',')).join(' L'), class: 'edge ' + style,
+      'marker-end': ordinary ? 'url(#arrow)' : 'url(#inferred-arrow)',
+    });
+    path.append(svg('title', {}, caption));
+    edgesLayer.append(path);
+    if (style.includes('aggregate') || !ordinary) {
+      const [x, y] = points[1];
+      const label = svg('text', { x: x + 4, y: y - 5, class: 'edge-label', 'font-size': 12 }, caption);
+      edgesLayer.append(label);
+    }
+  }
+
+  function draw(state, viewport, options) {
+    const { camera, selected, focus, overview, current, active, recommended, transition, ageStale } = state;
+    const { force } = options;
+    const priorFocus = document.activeElement?.dataset.entity;
+    const extent = { x: 0, y: 0, width: viewport.width, height: viewport.height };
+    const boxes = new Map();
+    const visible = new Set();
+    const navigationPath = new Set();
+    const relatedTasks = new Set(current ? [current.taskId] : []);
+    if (current) {
+      for (const dependency of model.dependencies) {
+        if (dependency.confidence !== 'confirmed') continue;
+        if (dependency.to === current.taskId) relatedTasks.add(dependency.from);
+        if (dependency.from === current.taskId) relatedTasks.add(dependency.to);
+      }
+    }
+    let trail = nodes.get(selected);
+    while (trail) {
+      navigationPath.add(trail.id);
+      trail = nodes.get(layout.entities[trail.id]?.parentId ?? trail.parentId);
+    }
+    const screen = id => {
+      if (!boxes.has(id)) {
+        const rect = world.get(id);
+        if (!rect) return null;
+        boxes.set(id, { ...worldToScreen(camera, viewport, rect), width: rect.width * camera.zoom, height: rect.height * camera.zoom });
+      }
+      return boxes.get(id);
+    };
+    const region = id => nodes.get('project:' + nodes.get(id)?.projectId);
+    const parentLevel = id => lod.get(id) ?? 0;
+    const permits = item => {
+      if (item.hidden) return false;
+      if (item.kind === 'project') return true;
+      if (overview) return false;
+      if (item.kind === 'milestone') return !focus || item.projectId === current?.projectId;
+      if (focus && (item.projectId !== current?.projectId || !relatedTasks.has(item.taskId ?? item.id))) return false;
+      const parentId = layout.entities[item.id]?.parentId;
+      if (item.kind === 'task') return parentLevel(parentId) >= 2 || navigationPath.has(item.id)
+        || item.id === current?.taskId || item.cycle;
+      if (item.kind === 'action') return parentLevel(parentId) >= 3 || item.id === current?.id || navigationPath.has(item.id);
+      const taskLod = parentLevel(item.taskId);
+      return taskLod >= 4 || item.parentId === current?.id || navigationPath.has(item.id);
+    };
+
+    function drawNode(item, layer) {
+      const rect = screen(item.id);
+      if (!permits(item)) return;
+      const level = levelOfDetail(rect.width, parentLevel(item.id));
+      lod.set(item.id, level);
+      if (!intersects(rect, extent)) return;
+      const parentId = layout.entities[item.id]?.parentId;
+      if (item.kind === 'milestone' && parentLevel(parentId) < 2 && !navigationPath.has(item.id)) return;
+      visible.add(item.id);
+      const currentPath = item.id === current?.id || item.id === current?.taskId;
+      const status = ageStale ? 'unknown' : item.state;
+      const badges = [
+        !ageStale && (item.id === active?.id || item.id === active?.taskId) ? 'active' : '',
+        !ageStale && (item.id === recommended?.id || item.id === recommended?.taskId) ? 'recommended' : '',
+        item.id === selected ? 'selected' : '',
+        transition?.completedId === item.id || transition?.completedTaskId === item.id ? 'completed' : '',
+        transition?.unlocked?.includes(item.id) ? 'unlocked' : '',
+      ];
+      const designation = badges.includes('active') ? ' · 作業中' : badges.includes('recommended') ? ' · 推薦' : '';
+      const title = item.title + designation + (item.statusText ? ' · ' + (ageStale ? '要更新' : item.statusText) : '');
+      const node = svg('g', {
+        class: ['node', item.kind, status, ...badges].filter(Boolean).join(' '),
+        'data-entity': item.id, 'data-lod': level, 'aria-label': title, role: 'button', tabindex: 0,
+      });
+      node.append(svg('title', {}, title));
+      if (item.kind === 'action' || item.kind === 'artifact') {
+        const radius = item.kind === 'action' ? 7 : 4;
+        node.append(svg('circle', { cx: rect.x + rect.width / 2, cy: rect.y + rect.height / 2, r: radius }));
+        if (item.kind === 'action' && (currentPath || parentLevel(parentId) >= 4) && rect.width > 25) {
+          node.append(svg('text', { x: rect.x + rect.width / 2 - 4, y: rect.y + rect.height / 2 + 4, 'font-size': 12 }, '›'));
+        }
+        layer.append(node);
+        return;
+      }
+      node.append(svg('rect', { ...rect, rx: Math.min(10, rect.height / 5) }));
+      const x = rect.x + (level < 2 ? 6 : 11);
+      const truncate = (value, size) => {
+        const letters = [...value];
+        const available = Math.floor((rect.width - (x - rect.x) - 8) / size);
+        return available <= 0 ? '' : letters.length > available ? letters.slice(0, Math.max(1, available - 1)).join('') + '…' : value;
+      };
+      if (level >= 1 && rect.height > 18) {
+        const size = level >= 3 ? 15 : 12;
+        node.append(svg('text', { x, y: rect.y + (rect.height > 28 ? 20 : 15), 'font-size': size, 'font-weight': 700 }, truncate(item.title, size)));
+      } else if (rect.width >= 14 && rect.height >= 15) {
+        const mark = item.kind === 'project' ? (status === 'unknown' ? '?' : '·') : item.mark ?? '·';
+        node.append(svg('text', { x, y: rect.y + 12, 'font-size': 12 }, mark));
+      }
+      if (level >= 2 && rect.height >= 42) {
+        const summary = ageStale ? '要更新' : item.statusText;
+        if (summary) node.append(svg('text', { x, y: rect.y + 38, class: 'secondary', 'font-size': 12 }, truncate(summary, 12)));
+      }
+      if (level >= 3 && rect.height >= 63 && item.subtitle) {
+        node.append(svg('text', { x, y: rect.y + 56, class: 'secondary', 'font-size': 12 }, truncate(item.subtitle, 12)));
+      }
+      layer.append(node);
+    }
+
+    regions.replaceChildren();
+    edgesLayer.replaceChildren();
+    nodesLayer.replaceChildren();
+    for (const item of parents) drawNode(item, regions);
+    for (const item of content) drawNode(item, nodesLayer);
+    const aggregates = new Map();
+    for (const dependency of model.dependencies) {
+      const { from, to } = dependency;
+      const fromRegion = region(from);
+      const toRegion = region(to);
+      const cross = fromRegion && toRegion && fromRegion.id !== toRegion.id;
+      const verified = dependency.confidence === 'confirmed';
+      if (focus && !(relatedTasks.has(from) && relatedTasks.has(to))) continue;
+      const source = screen(from);
+      const target = screen(to);
+      if (!target || !permits(nodes.get(to))) continue;
+      if (!source && visible.has(to) && parentLevel(to) >= 1) {
+        const external = { x: target.x - 32, y: target.y, width: 2, height: target.height };
+        line(external, target, extent, 'inferred', '?', false);
+      } else if (source && permits(nodes.get(from))) {
+        const style = [cross ? 'cross' : '', verified ? '' : 'inferred',
+          nodes.get(from)?.cycle && nodes.get(to)?.cycle ? 'cycle' : '',
+          focus && (from === current?.taskId || to === current?.taskId) ? 'focused' : ''].join(' ');
+        line(source, target, extent, style, verified ? nodes.get(from).title + ' → ' + nodes.get(to).title : '未確認', verified);
+      }
+    }
+    if (!focus) {
+      for (const { from, to, confidence } of model.dependencies) {
+        const a = region(from);
+        const b = region(to);
+        if (!a || !b || a.id === b.id || (permits(nodes.get(from)) && permits(nodes.get(to)))) continue;
+        const key = JSON.stringify([a.id, b.id, confidence]);
+        const entry = aggregates.get(key) ?? { a: a.id, b: b.id, confidence, count: 0 };
+        entry.count++;
+        aggregates.set(key, entry);
+      }
+      for (const { a, b, confidence, count } of aggregates.values()) {
+        const verified = confidence === 'confirmed';
+        line(screen(a), screen(b), extent, 'cross aggregate ' + (verified ? '' : 'inferred'),
+          count + '件' + (verified ? '' : ' 未確認'), verified, a < b ? -8 : 8);
+      }
+    }
+    if (priorFocus && visible.has(priorFocus)) {
+      Array.from(map.querySelectorAll('[data-entity]')).find(element => element.dataset.entity === priorFocus)?.focus({ preventScroll: true });
+    } else if (priorFocus && force) map.focus({ preventScroll: true });
+
+    const miniBox = { x: camera.x - viewport.width / (2 * camera.zoom),
+      y: camera.y - viewport.height / (2 * camera.zoom),
+      width: viewport.width / camera.zoom, height: viewport.height / camera.zoom };
+    for (const [key, value] of Object.entries(miniBox)) miniViewport.setAttribute(key, value);
+    const marker = current && world.get(current.id);
+    miniMarker.setAttribute('visibility', marker && !ageStale ? 'visible' : 'hidden');
+    if (marker) {
+      miniMarker.setAttribute('cx', marker.x);
+      miniMarker.setAttribute('cy', marker.y);
+    }
+  }
+
+  return { configure, draw, bounds: id => world.get(id), area: () => area };
+},function artifactDocument(markup) {
+  return '<!doctype html><html lang="ja"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy"'
+    + ' content="default-src \'none\'; style-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'">'
+    + '<style>html{color-scheme:light}body{margin:12px;font:14px/1.6 system-ui,sans-serif;color:#16313b;background:#fff;overflow-wrap:anywhere}'
+    + 'pre{white-space:pre-wrap;font:inherit}table{border-collapse:collapse}td,th{padding:4px 8px;border:1px solid #bccccc}'
+    + 'h1,h2,h3{line-height:1.25}summary{cursor:pointer}</style><body>' + markup;
+});</script></body></html>
