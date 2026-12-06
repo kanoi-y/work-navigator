@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "repository": "example/shop",
+  "goal": "注文管理機能をリリース可能にする（架空データ）",
+  "capturedAt": "2026-12-05T04:49:00Z",
+  "coverage": "complete",
+  "gaps": [],
+  "activeActionId": null,
+  "issues": [
+    {
+      "id": "example/shop#10",
+      "title": "基盤設計",
+      "url": "https://github.com/example/shop/issues/10",
+      "state": "done",
+      "dependsOn": [],
+      "dependencyStatus": "known"
+    },
+    {
+      "id": "example/shop#142",
+      "title": "認可仕様",
+      "url": "https://github.com/example/shop/issues/142",
+      "state": "human_wait",
+      "dependsOn": [
+        "example/shop#10"
+      ],
+      "dependencyStatus": "known"
+    },
+    {
+      "id": "example/shop#144",
+      "title": "注文API",
+      "url": "https://github.com/example/shop/issues/144",
+      "state": "blocked",
+      "dependsOn": [
+        "example/shop#142"
+      ],
+      "dependencyStatus": "known"
+    },
+    {
+      "id": "example/shop#145",
+      "title": "注文画面",
+      "url": "https://github.com/example/shop/issues/145",
+      "state": "blocked",
+      "dependsOn": [
+        "example/shop#142"
+      ],
+      "dependencyStatus": "known"
+    },
+    {
+      "id": "example/shop#146",
+      "title": "統合E2E",
+      "url": "https://github.com/example/shop/issues/146",
+      "state": "blocked",
+      "dependsOn": [
+        "example/shop#144",
+        "example/shop#145",
+        "example/shop#143"
+      ],
+      "dependencyStatus": "known"
+    },
+    {
+      "id": "example/shop#143",
+      "title": "在庫同期",
+      "url": "https://github.com/example/shop/issues/143",
+      "state": "human_wait",
+      "dependsOn": [
+        "example/shop#10"
+      ],
+      "dependencyStatus": "known"
+    },
+    {
+      "id": "example/shop#147",
+      "title": "通知処理",
+      "url": "https://github.com/example/shop/issues/147",
+      "state": "running",
+      "dependsOn": [
+        "example/shop#10"
+      ],
+      "dependencyStatus": "known"
+    },
+    {
+      "id": "example/shop#148",
+      "title": "通知の受入条件",
+      "url": "https://github.com/example/shop/issues/148",
+      "state": "ready",
+      "dependsOn": [
+        "example/shop#10"
+      ],
+      "dependencyStatus": "known"
+    }
+  ],
+  "actions": [
+    {
+      "id": "example/shop#142:decision",
+      "issueId": "example/shop#142",
+      "title": "注文の認可仕様を確定する",
+      "kind": "decision",
+      "owner": "human",
+      "state": "ready",
+      "priority": 3,
+      "urgent": false,
+      "readySince": "2026-12-05T04:00:00Z",
+      "requires": [
+        "example/shop#10"
+      ],
+      "unlocks": [
+        "example/shop#144",
+        "example/shop#145"
+      ],
+      "contextMatch": false,
+      "why": "APIと画面の実装がこの判断を待っています。",
+      "doneWhen": "閲覧範囲と例外条件を決定し、Issueに記録する。",
+      "evidence": [
+        "https://github.com/example/shop/issues/142"
+      ],
+      "version": null,
+      "packetStatus": "missing"
+    },
+    {
+      "id": "example/shop#143:review",
+      "issueId": "example/shop#143",
+      "title": "在庫同期のPRをレビューする",
+      "kind": "review",
+      "owner": "human",
+      "state": "ready",
+      "priority": 2,
+      "urgent": false,
+      "readySince": "2026-12-05T04:00:00Z",
+      "requires": [
+        "example/shop#10"
+      ],
+      "unlocks": [],
+      "contextMatch": false,
+      "why": "サンプルでは必須CI確認済み。",
+      "doneWhen": "対象SHAの検証証拠を確認し、承認または差し戻しを記録する。",
+      "evidence": [
+        "https://github.com/example/shop/issues/143"
+      ],
+      "version": null,
+      "packetStatus": "missing"
+    },
+    {
+      "id": "example/shop#148:planning",
+      "issueId": "example/shop#148",
+      "title": "通知機能の受け入れ条件を定義する",
+      "kind": "planning",
+      "owner": "human",
+      "state": "ready",
+      "priority": 1,
+      "urgent": false,
+      "readySince": "2026-12-05T04:00:00Z",
+      "requires": [
+        "example/shop#10"
+      ],
+      "unlocks": [],
+      "contextMatch": false,
+      "why": "AIに委任可能な条件を明確にする。",
+      "doneWhen": "通知条件・失敗時の振る舞いを定義する。",
+      "evidence": [
+        "https://github.com/example/shop/issues/148"
+      ],
+      "version": null,
+      "packetStatus": "missing"
+    }
+  ]
+}
